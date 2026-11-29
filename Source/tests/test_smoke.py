@@ -64,3 +64,13 @@ def test_m3_interfaces_return_expected_shapes_and_metrics() -> None:
     result, mean, std = measure_runtime_seconds(lambda: 7, repeats=2)
     assert result == 7
     assert mean >= 0.0 and std >= 0.0
+
+
+def test_clarans_all_samples_as_medoids_has_no_swap_candidates() -> None:
+    X = np.array([[0.0, 0.0], [1.0, 0.0]])
+    model = CLARANS(n_clusters=2, max_neighbor=10, random_state=123).fit(X)
+
+    assert model.labels_ is not None
+    assert model.medoid_indices_ is not None
+    assert sorted(model.medoid_indices_.tolist()) == [0, 1]
+    np.testing.assert_array_equal(model.labels_[model.medoid_indices_], [0, 1])

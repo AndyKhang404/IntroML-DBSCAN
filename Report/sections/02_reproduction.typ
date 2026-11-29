@@ -14,8 +14,9 @@ unequal spread and uniform background noise; DB2 contains two noisy,
 interlocking arc clusters; DB3 contains two concentric ring clusters with
 uniform noise. Ground-truth noise points are labeled $-1$ for evaluation.
 
-The substitute scaling data are bounded 2D point clouds with twelve or fewer
-Gaussian population centers and a dispersed uniform component. This preserves
+The substitute scaling data are bounded 2D point clouds with a dispersed
+uniform component. Their Gaussian population-center count grows with sample
+size (3, 5, 7, 10, and 12 centers at the five configured sizes). This preserves
 the spatial, low-dimensional setting relevant to DBSCAN's neighborhood index;
 it does not reproduce the SEQUOIA 2000 dataset or the paper's hardware. All
 coordinates are used directly without additional preprocessing. Generators are
@@ -29,8 +30,8 @@ at most 40 unsuccessful neighbors per local search. Runtime runs use
 $"MinPts"=4$, $"Eps"=0.04$, the configured sample counts
 `[1252, 2503, 3910, 5213, 6256]`, and three repetitions per method. CLARANS
 runtime uses one untimed warmup followed by those three timed repetitions.
-CLARANS runtime uses $k=8$, one local search, and a 40-neighbor limit so the randomized
-baseline remains tractable at the largest size.
+CLARANS runtime uses $k=8$, one local search, and a 40-neighbor limit so the
+randomized baseline remains tractable at the largest size.
 
 Each experiment exports CSV/PNG results and a JSON metadata record containing
 the seed, full YAML configuration, Python and dependency versions, operating
@@ -210,11 +211,22 @@ seed 42; the exact values are exported in `Source/results/effectiveness.csv`.
   [DB3], [CLARANS], [-0.000], [0.001], [2], [0.0%],
 )
 
-DBSCAN matches the intended group counts in all three analogues and obtains
-the highest ARI/NMI on each. The advantage is modest on compact DB1 and large
-on the non-convex DB2 arcs and DB3 rings, where a medoid partition cannot
-follow the curved cluster boundaries. Predicted noise is also closer to the
-ground truth for DBSCAN; CLARANS assigns every sample to a cluster by design.
+DB2 and DB3 intentionally contain two generated groups, so their CLARANS
+baselines use $k=2$ to match the substitute ground truth. The paper's DB2 and
+DB3 illustrations each contain four clusters, and its effectiveness
+comparison sets $k=4$ for all three paper datasets. The two-group analogues
+were retained because the current DB2 generator creates a pair of interlocking
+arcs and DB3 creates a pair of concentric rings; using $k=4$ would impose a
+different partition count from the labels generated for these substitutes.
+This difference limits direct comparison with the paper. ARI/NMI here measure
+agreement with the known labels of these particular synthetic analogues only;
+they do not establish accuracy on the unavailable original DB2/DB3 points or
+reproduce the paper's visual evaluation. Within that scope, DBSCAN's scores
+are higher on each generated dataset. Its advantage is modest on compact DB1
+and large on the non-convex DB2 arcs and DB3 rings, where a medoid partition
+cannot follow the curved cluster boundaries. Predicted noise is also closer
+to these generators' labels for DBSCAN; CLARANS assigns every sample to a
+cluster by design.
 
 The $k$-dist figures in `Source/results/kdist_db1.png` through
 `kdist_db3.png` plot each point's distance to its fourth nearest neighbor in
@@ -250,13 +262,32 @@ baseline trend rather than an algorithmically identical workload.
   [6,256], [0.515], [0.362], [0.017],
 )
 
-At 1,252 points the DBSCAN timings are nearly equal (0.045 s brute force,
-0.044 s KD-tree); at 6,256 points the KD-tree is about 1.42 times faster
-(0.515 s / 0.362 s). Across the endpoints, brute-force time grows about 11.4
-times, compared with about 8.1 times for the KD-tree. The bounded CLARANS
-search grows about 2.7 times between the endpoints, although its timing also
-depends on the randomized swap path and fixed neighbor budget. These ratios
-describe this 2D substitute and implementation on the recorded machine.
+For direct comparison with Table 1 of @ester1996dbscan, the original DBSCAN
+times at these five sizes were 3.1, 6.7, 11.3, 16.0, and 17.8 seconds, while
+CLARANS took 758, 3,026, 6,845, 11,745, and 18,029 seconds. Thus paper DBSCAN
+grew 5.7x from the first to last size and CLARANS 23.8x; the CLARANS/DBSCAN
+time ratios were about 245x, 451x, 606x, 734x, and 1,013x. In our substitute,
+brute-force DBSCAN grew 11.4x and KD-tree DBSCAN 8.1x, whereas CLARANS grew
+2.7x across the endpoints. The measured CLARANS time is lower than both
+DBSCAN implementations here: DBSCAN/CLARANS ranges from about 7.0x to 30.6x,
+opposite to the paper. This does not show that CLARANS is generally faster: our
+from-scratch baseline uses one local search and at most 40 unsuccessful
+neighbor trials, with vectorized NumPy distance calculations, while the
+paper's CLARANS experiment used its own implementation and search settings.
+The bounded search can stop after a small number of trials and does not
+reproduce the paper's much heavier work; the timings therefore compare these
+specific implementations and budgets, not equivalent algorithmic workloads.
+
+The scaling generator also changes the data distribution as $n$ grows: the
+center count is 3, 5, 7, 10, then 12, while 82% of points remain allocated to
+Gaussian populations and the rest are uniform. Consequently, points per
+population generally fall as the number of centers rises. DBSCAN still
+performs at most one neighborhood query per point, but query cost depends on
+how many neighbors fall within the fixed $epsilon=0.04$ and how effectively
+the index prunes the point cloud. The changing center count and local density
+therefore affect measured time alongside sample count, so these curves are
+not a pure fixed-distribution complexity experiment. The ratios describe
+this 2D substitute and implementation on the recorded machine.
 
 These experiments reproduce the paper's comparisons in structure, but not
 its original input coordinates or 1996 machine. Synthetic geometry, current

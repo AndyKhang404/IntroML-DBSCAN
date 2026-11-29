@@ -78,6 +78,10 @@ class CLARANS:
                 is_medoid = np.zeros(n_samples, dtype=bool)
                 is_medoid[medoids] = True
                 candidates = np.flatnonzero(~is_medoid)
+                # A medoid set containing every sample has no valid swap
+                # neighbors, so this local search has reached its boundary.
+                if candidates.size == 0:
+                    break
                 replacement = int(rng.choice(candidates))
                 candidate_dist = np.linalg.norm(points - points[replacement], axis=1)
 
