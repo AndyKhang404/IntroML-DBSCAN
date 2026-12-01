@@ -31,3 +31,40 @@ Final 1080p60 render:
 ```bash
 uv run --package dbscan-manim manim -pqh Manim/scenes/intro.py IntroScene
 ```
+
+## Narration, Subtitles, and Assembly
+
+Generate one narration clip and subtitle file per scene:
+
+```bash
+edge-tts --voice en-US-GuyNeural \
+  --text "$(cat Manim/audio/scene02.txt)" \
+  --write-media Manim/audio/scene02.mp3 \
+  --write-subtitles Manim/audio/scene02.srt
+```
+
+Merge the per-scene clips and captions with `ffmpeg` after recording the real
+scene durations in `Manim/scenes/manifest.json`:
+
+```bash
+ffmpeg -f concat -safe 0 -i Manim/media/concat_video.txt -c copy Manim/media/video.mp4
+ffmpeg -f concat -safe 0 -i Manim/media/concat_audio.txt -c:a libmp3lame Manim/media/audio.mp3
+ffmpeg -i Manim/media/video.mp4 -i Manim/media/audio.mp3 \
+  -map 0:v -map 1:a -c:v copy -c:a aac -shortest Manim/media/narrated.mp4
+ffmpeg -i Manim/media/narrated.mp4 -vf "subtitles=Manim/subtitles/full.srt" \
+  -c:a copy Manim/media/final_burn.mp4
+```
+
+The full validation guide lives in
+`specs/001-m5-report-video-plan/quickstart.md`.
+
+## Verified Toolchain (2026-12-01)
+
+- `uv` 0.13.10 and a Python 3.13 virtual environment (`.venv`) with the
+  `dbscan-repro` dev group; `ruff` and `pytest` run through `uv run --no-sync poe`.
+- `ffmpeg` is available.
+- `typst`, `manim`, and `edge-tts` were not on `PATH` on the authoring machine.
+  Install the Typst CLI, sync the Manim package after installing the system
+  libraries above, and install `edge-tts` before the video session.
+- The report was compiled successfully with a standalone Typst 0.13 binary.
+
