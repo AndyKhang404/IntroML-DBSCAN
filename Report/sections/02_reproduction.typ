@@ -211,6 +211,17 @@ seed 42; the exact values are exported in `Source/results/effectiveness.csv`.
   [DB3], [CLARANS], [-0.000], [0.001], [2], [0.0%],
 )
 
+#figure(
+  grid(
+    columns: 1,
+    gutter: 6pt,
+    image("../figures/effectiveness_db1.png", width: 92%),
+    image("../figures/effectiveness_db2.png", width: 92%),
+    image("../figures/effectiveness_db3.png", width: 92%),
+  ),
+  caption: [Effectiveness comparison on synthetic DB1 (top), DB2 (middle), and DB3 (bottom): ground truth, DBSCAN (`kdtree`), and CLARANS.],
+) <fig:effectiveness>
+
 DB2 and DB3 intentionally contain two generated groups, so their CLARANS
 baselines use $k=2$ to match the substitute ground truth. The paper's DB2 and
 DB3 illustrations each contain four clusters, and its effectiveness
@@ -229,7 +240,7 @@ to these generators' labels for DBSCAN; CLARANS assigns every sample to a
 cluster by design.
 
 The $k$-dist figures in `Source/results/kdist_db1.png` through
-`kdist_db3.png` plot each point's distance to its fourth nearest neighbor in
+`kdist_db3.png` (@fig:kdist) plot each point's distance to its fourth nearest neighbor in
 descending order. The vertical and horizontal markers show the automated
 valley estimate; the numeric indices and suggested $"Eps"$ values are saved in
 `Source/results/kdist_summary.csv`. As in the paper, the curve is a visual aid
@@ -240,7 +251,18 @@ and 0.025 for DB1 and DB2; for DB3, 0.04 separates the two rings despite the
 automated valley's lower estimate, illustrating the need to inspect the curve
 and resulting spatial partition together.
 
-The runtime table and log-scale curve are exported as
+#figure(
+  grid(
+    columns: 3,
+    gutter: 6pt,
+    image("../figures/kdist_db1.png", width: 100%),
+    image("../figures/kdist_db2.png", width: 100%),
+    image("../figures/kdist_db3.png", width: 100%),
+  ),
+  caption: [Sorted 4-dist graphs with automated knee/valley `"Eps"` markers for DB1 (`0.0305`), DB2 (`0.0247`), and DB3 (`0.0291`).],
+) <fig:kdist>
+
+The runtime table and log-scale curve (@fig:runtime) are exported as
 `Source/results/runtime_scaling.csv` and `runtime_scaling.png`. Reported means
 and standard deviations summarize three runs on the same generated point set
 for each size after one untimed warmup per method. Brute-force DBSCAN scans all points for each neighborhood
@@ -261,6 +283,11 @@ baseline trend rather than an algorithmically identical workload.
   [5,213], [0.411], [0.271], [0.030],
   [6,256], [0.515], [0.362], [0.017],
 )
+
+#figure(
+  image("../figures/runtime_scaling.png", width: 72%),
+  caption: [Log-scale runtime scaling across the five SEQUOIA 2000 sample sizes (mean $plus.minus$ std over 3 repeats after 1 warmup).],
+) <fig:runtime>
 
 For direct comparison with Table 1 of @ester1996dbscan, the original DBSCAN
 times at these five sizes were 3.1, 6.7, 11.3, 16.0, and 17.8 seconds, while
