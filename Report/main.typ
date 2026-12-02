@@ -18,6 +18,11 @@
 #set heading(numbering: "1.1")
 #set par(justify: true, leading: 0.65em)
 
+// Visual distinction for external links, cross-references/citations, and monospace code
+#show link: set text(fill: rgb("#1d4ed8"))
+#show ref: set text(fill: rgb("#0f766e"))
+#show raw.where(block: false): set text(fill: rgb("#9a3412"))
+
 // Title Block
 #align(center)[
   #text(size: 11pt, weight: "semibold")[
