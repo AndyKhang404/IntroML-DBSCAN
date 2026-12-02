@@ -20,6 +20,7 @@ from dbscan_repro.plotting import apply_paper_style, save_figure
 from matplotlib.axes import Axes
 from numpy.typing import NDArray
 from scipy.spatial.distance import pdist, squareform
+from sklearn.cluster import HDBSCAN, OPTICS
 from sklearn.datasets import make_moons
 from sklearn.preprocessing import StandardScaler
 
@@ -247,6 +248,48 @@ def run_backup_dataset(eps: float, min_pts: int, results: Path) -> None:
     save_figure(fig, results / "penguins.png")
 
 
+def run_varying_density_improvement(
+    points: Points,
+    truth: Labels,
+    min_pts: int,
+    min_cluster_size: int,
+    optics_min_samples: int,
+    optics_xi: float,
+    results: Path,
+) -> None:
+    """Compare fixed-Eps DBSCAN against OPTICS and HDBSCAN on varying-density clusters."""
+    methods: list[tuple[str, Labels]] = [
+        ("DBSCAN (Eps=0.055)", fit_labels(points, 0.055, min_pts)),
+        ("DBSCAN (Eps=0.24)", fit_labels(points, 0.24, min_pts)),
+        (
+            f"OPTICS (xi={optics_xi:g})",
+            OPTICS(min_samples=optics_min_samples, xi=optics_xi).fit_predict(points),
+        ),
+        (
+            f"HDBSCAN (min_size={min_cluster_size})",
+            HDBSCAN(min_cluster_size=min_cluster_size, copy=True).fit_predict(points),
+        ),
+    ]
+
+    fig, panels = plt.subplots(
+        1,
+        len(methods),
+        figsize=(3 * len(methods), 2.5),
+        sharex=True,
+        sharey=True,
+        squeeze=False,
+    )
+    rows = []
+    for (name, labels), ax in zip(methods, panels[0], strict=True):
+        rows.append({"method": name, **summarize_density(truth, labels)})
+        scatter_labels(ax, points, labels)
+        ax.set(title=name, xlabel="x", aspect="equal")
+    panels[0][0].set_ylabel("y")
+    fig.suptitle("Varying density: fixed-Eps DBSCAN vs OPTICS and HDBSCAN")
+    save_figure(fig, results / "varying_density_improvement.png")
+    pd.DataFrame(rows).to_csv(results / "varying_density_improvement.csv", index=False)
+
+
 def main() -> None:
     args = parse_args()
     cfg = load_config(args.config)
@@ -263,6 +306,14 @@ def main() -> None:
     run_sensitivity(points, truth, **settings["sensitivity"], results=results)
     backup = settings["backup_2d"]
     run_backup_dataset(backup["eps"], backup["min_pts"], results)
+    improvement = settings["varying_density_improvement"]
+    run_varying_density_improvement(
+        points,
+        truth,
+        min_pts=int(settings["varying_density"]["min_pts"]),
+        **improvement,
+        results=results,
+    )
     write_run_metadata(replace(cfg, results_dir=results), "limitations")
 
 

@@ -82,12 +82,17 @@
         "source": "https://github.com/allisonhorst/palmerpenguins/blob/v0.1.0/inst/extdata/penguins.csv",
         "doi": "10.5281/zenodo.3960218",
         "license": "CC0-1.0"
+      },
+      "varying_density_improvement": {
+        "min_cluster_size": 15,
+        "optics_min_samples": 8,
+        "optics_xi": 0.05
       }
     }
   },
-  "python": "3.12.14",
-  "platform": "Windows-11-10.0.26300-SP0",
-  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.12.16",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "processor": "unknown",
   "packages": {
     "numpy": "2.5.5",
     "scipy": "1.18.1",

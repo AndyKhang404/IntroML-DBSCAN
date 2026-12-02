@@ -46,3 +46,7 @@ limitations:
     source: https://github.com/allisonhorst/palmerpenguins/blob/v0.1.0/inst/extdata/penguins.csv
     doi: 10.5281/zenodo.3960218
     license: CC0-1.0
+  varying_density_improvement:
+    min_cluster_size: 15
+    optics_min_samples: 8
+    optics_xi: 0.05
