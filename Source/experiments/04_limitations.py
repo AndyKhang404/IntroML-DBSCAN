@@ -9,19 +9,22 @@ import argparse
 from dataclasses import replace
 from itertools import product
 from pathlib import Path
+from time import perf_counter
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from dbscan_repro.config import load_config, set_seed, write_run_metadata
+from dbscan_repro.datasets import make_synthetic_db
 from dbscan_repro.dbscan import NOISE_LABEL, DBSCANScratch
-from dbscan_repro.metrics import clustering_summary
+from dbscan_repro.metrics import ari_noise_as_singleton, clustering_summary
 from dbscan_repro.plotting import apply_paper_style, save_figure
 from matplotlib.axes import Axes
 from numpy.typing import NDArray
 from scipy.spatial.distance import pdist, squareform
-from sklearn.cluster import HDBSCAN, OPTICS
+from sklearn.cluster import HDBSCAN, OPTICS, AgglomerativeClustering, KMeans
 from sklearn.datasets import make_moons
+from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 
 type Points = NDArray[np.float64]
@@ -68,6 +71,7 @@ def summarize_density(truth: Labels, labels: Labels) -> dict[str, float | bool]:
     dense_b = set(labels[truth == 1]) - {NOISE_LABEL}
     return {
         **clustering_summary(truth, labels),
+        "ari_noise_singleton": ari_noise_as_singleton(truth, labels),
         "sparse_noise_ratio": float(np.mean(labels[truth == 2] == NOISE_LABEL)),
         "dense_groups_share_cluster": bool(dense_a & dense_b),
     }
@@ -139,6 +143,8 @@ def run_high_dimensional(
     # Each dimension uses the same signal and a prefix of the same noise features.
     noise = rng.standard_normal((len(truth), dimensions[-1] - 2))
     rows = []
+    sweep_rows = []
+    quantiles = (0.05, 0.10, 0.25, 0.50, 0.75, 0.90)
     fixed_eps = 0.0
     for dimension in dimensions:
         points = np.column_stack((signal, noise[:, : dimension - 2]))
@@ -151,6 +157,23 @@ def run_high_dimensional(
         retuned_eps = float(np.quantile(ranks[:, min_pts - 1], radius_quantile))
         if dimension == 2:
             fixed_eps = retuned_eps
+        for q in quantiles:
+            q_eps = float(np.quantile(ranks[:, min_pts - 1], q))
+            q_labels = fit_labels(points, q_eps, min_pts)
+            sweep_rows.append(
+                {
+                    "dimensions": dimension,
+                    "quantile": q,
+                    "eps": q_eps,
+                    **clustering_summary(truth, q_labels),
+                }
+            )
+        t0 = perf_counter()
+        DBSCANScratch(eps=retuned_eps, min_pts=min_pts, algorithm="brute").fit_predict(points)
+        brute_sec = perf_counter() - t0
+        t0 = perf_counter()
+        DBSCANScratch(eps=retuned_eps, min_pts=min_pts, algorithm="kdtree").fit_predict(points)
+        kdtree_sec = perf_counter() - t0
         for strategy, eps in (("fixed_2d", fixed_eps), ("retuned", retuned_eps)):
             labels = fit_labels(points, eps, min_pts)
             rows.append(
@@ -160,21 +183,29 @@ def run_high_dimensional(
                     "eps": eps,
                     "min_pts": min_pts,
                     "mean_relative_distance_contrast": contrast,
+                    "brute_seconds": brute_sec,
+                    "kdtree_seconds": kdtree_sec,
                     **clustering_summary(truth, labels),
                 }
             )
 
     summary = pd.DataFrame(rows)
+    sweep_df = pd.DataFrame(sweep_rows)
+    sweep_df.to_csv(results / "high_dimensional_sweep.csv", index=False)
+    best_retuned = sweep_df.groupby("dimensions", as_index=False)["ari"].max()
     retuned = summary.loc[summary["eps_strategy"] == "retuned"]
     fig, (contrast_ax, ari_ax, noise_ax) = plt.subplots(1, 3, figsize=(11, 3.2), sharex=True)
     contrast_ax.plot(retuned["dimensions"], retuned["mean_relative_distance_contrast"], "o-")
     for strategy, label, style in (
         ("fixed_2d", "Fixed 2D Eps", "o-"),
-        ("retuned", "Retuned Eps", "x--"),
+        ("retuned", "Retuned (q=0.9)", "x--"),
     ):
         selected = summary.loc[summary["eps_strategy"] == strategy]
         ari_ax.plot(selected["dimensions"], selected["ari"], style, label=label)
         noise_ax.plot(selected["dimensions"], selected["noise_ratio"], style, label=label)
+    ari_ax.plot(
+        best_retuned["dimensions"], best_retuned["ari"], "s:", label="Best q in [0.05..0.9]"
+    )
     for ax in (contrast_ax, ari_ax, noise_ax):
         ax.set(xlabel="Number of dimensions", xscale="log")
         ax.set_xticks(dimensions, labels=dimensions)
@@ -220,7 +251,7 @@ def run_sensitivity(
     summary.to_csv(results / "sensitivity.csv", index=False)
 
 
-def run_backup_dataset(eps: float, min_pts: int, results: Path) -> None:
+def run_backup_dataset(eps: float, min_pts: int, results: Path, seed: int = 42) -> None:
     data_file = Path(__file__).with_name("data") / "penguins.csv"
     observations = pd.read_csv(data_file, usecols=[*PENGUIN_FEATURES, "species"])
     complete = observations.dropna()
@@ -237,6 +268,31 @@ def run_backup_dataset(eps: float, min_pts: int, results: Path) -> None:
         **clustering_summary(truth, labels),
     }
     pd.DataFrame([summary]).to_csv(results / "penguins.csv", index=False)
+
+    # Confusion matrix and KMeans / GMM baselines for context
+    confusion = pd.crosstab(
+        pd.Series(complete["species"].to_numpy(), name="species"),
+        pd.Series(labels, name="dbscan_label"),
+    )
+    confusion.to_csv(results / "penguins_confusion.csv")
+
+    n_k = len(species)
+    baseline_rows = [
+        {"method": f"DBSCAN (Eps={eps:g}, MinPts={min_pts})", **clustering_summary(truth, labels)},
+        {
+            "method": f"KMeans (k={n_k})",
+            **clustering_summary(
+                truth, KMeans(n_clusters=n_k, random_state=seed, n_init=10).fit_predict(points)
+            ),
+        },
+        {
+            "method": f"GMM (k={n_k})",
+            **clustering_summary(
+                truth, GaussianMixture(n_components=n_k, random_state=seed).fit_predict(points)
+            ),
+        },
+    ]
+    pd.DataFrame(baseline_rows).to_csv(results / "penguins_baselines.csv", index=False)
 
     fig, (truth_ax, pred_ax) = plt.subplots(1, 2, figsize=(8.4, 3.5), sharex=True, sharey=True)
     scatter_labels(truth_ax, raw_points, truth, tuple(species))
@@ -289,6 +345,39 @@ def run_varying_density_improvement(
     save_figure(fig, results / "varying_density_improvement.png")
     pd.DataFrame(rows).to_csv(results / "varying_density_improvement.csv", index=False)
 
+    # Parameter sweeps for OPTICS (xi) and HDBSCAN (min_cluster_size)
+    sweep_rows = []
+    for xi in (0.01, 0.05, 0.1, 0.2, 0.3):
+        lbl = OPTICS(min_samples=optics_min_samples, xi=xi).fit_predict(points)
+        sweep_rows.append(
+            {"algorithm": "OPTICS", "param": f"xi={xi:g}", **summarize_density(truth, lbl)}
+        )
+    for mcs in (5, 10, 15, 25, 40):
+        lbl = HDBSCAN(min_cluster_size=min(mcs, len(points) - 1), copy=True).fit_predict(points)
+        sweep_rows.append(
+            {
+                "algorithm": "HDBSCAN",
+                "param": f"min_cluster_size={mcs}",
+                **summarize_density(truth, lbl),
+            }
+        )
+    pd.DataFrame(sweep_rows).to_csv(results / "varying_density_sweeps.csv", index=False)
+
+
+def run_chaining_ablation(seed: int, results: Path) -> None:
+    """Verify that dropping the core-point check (MinPts=1) equals single-linkage."""
+    points, truth = make_synthetic_db("db1", n_samples=1000, seed=seed)
+    eps = 0.03
+    rows = []
+    for mp in (1, 2, 4):
+        lbl = fit_labels(points, eps, mp)
+        rows.append({"method": f"DBSCAN (MinPts={mp})", **clustering_summary(truth, lbl)})
+    sl_lbl = AgglomerativeClustering(
+        n_clusters=None, distance_threshold=eps, linkage="single"
+    ).fit_predict(points)
+    rows.append({"method": "Single-linkage (d<=0.03)", **clustering_summary(truth, sl_lbl)})
+    pd.DataFrame(rows).to_csv(results / "chaining_ablation.csv", index=False)
+
 
 def main() -> None:
     args = parse_args()
@@ -305,7 +394,7 @@ def main() -> None:
     run_high_dimensional(rng, cfg.seed, **settings["high_dimensional"], results=results)
     run_sensitivity(points, truth, **settings["sensitivity"], results=results)
     backup = settings["backup_2d"]
-    run_backup_dataset(backup["eps"], backup["min_pts"], results)
+    run_backup_dataset(backup["eps"], backup["min_pts"], results, seed=cfg.seed)
     improvement = settings["varying_density_improvement"]
     run_varying_density_improvement(
         points,
@@ -314,6 +403,7 @@ def main() -> None:
         **improvement,
         results=results,
     )
+    run_chaining_ablation(cfg.seed, results)
     write_run_metadata(replace(cfg, results_dir=results), "limitations")
 
 

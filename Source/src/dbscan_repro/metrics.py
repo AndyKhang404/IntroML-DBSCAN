@@ -33,6 +33,20 @@ def clustering_summary(
     }
 
 
+def ari_noise_as_singleton(
+    y_true: NDArray[np.intp],
+    y_pred: NDArray[np.intp],
+) -> float:
+    """Compute ARI after assigning each noise point (-1) its own singleton cluster."""
+    truth = np.asarray(y_true).ravel()
+    prediction = np.asarray(y_pred).ravel().copy()
+    next_label = int(prediction.max()) + 1 if np.any(prediction != -1) else 0
+    for idx in np.flatnonzero(prediction == -1):
+        prediction[idx] = next_label
+        next_label += 1
+    return float(adjusted_rand_score(truth, prediction))
+
+
 def measure_runtime_seconds[T](fn: Callable[[], T], repeats: int = 3) -> tuple[T, float, float]:
     """Run ``fn`` ``repeats`` times and return ``(last_result, mean_sec, std_sec)``."""
     if repeats < 1:

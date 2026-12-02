@@ -10,7 +10,11 @@ import pytest
 from dbscan_repro.clarans import CLARANS
 from dbscan_repro.config import ExperimentConfig, write_run_metadata
 from dbscan_repro.datasets import make_spatial_scaling_dataset, make_synthetic_db
-from dbscan_repro.metrics import clustering_summary, measure_runtime_seconds
+from dbscan_repro.metrics import (
+    ari_noise_as_singleton,
+    clustering_summary,
+    measure_runtime_seconds,
+)
 from sklearn.datasets import make_blobs
 from sklearn.metrics import adjusted_rand_score
 
@@ -24,6 +28,7 @@ def test_clarans_deterministic_and_recovers_blobs() -> None:
     assert m1.labels_ is not None
     assert m1.medoid_indices_ is not None
     assert m1.medoid_indices_.shape == (3,)
+    assert m1.n_distance_evals_ > 0
     np.testing.assert_array_equal(m1.labels_, labels2)
     assert adjusted_rand_score(y_true, m1.labels_) > 0.95
 
@@ -84,6 +89,7 @@ def test_metrics_edge_cases() -> None:
     summary = clustering_summary(y_true, all_noise)
     assert summary["n_clusters"] == 0.0
     assert summary["noise_ratio"] == pytest.approx(1.0)
+    assert ari_noise_as_singleton(y_true, all_noise) == pytest.approx(0.0)
 
     with pytest.raises(ValueError):
         clustering_summary(np.array([], dtype=np.intp), np.array([], dtype=np.intp))

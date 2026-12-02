@@ -18,14 +18,14 @@ We study @ester1996dbscan, *A Density-Based Algorithm for Discovering Clusters i
 Ester et al. @ester1996dbscan position DBSCAN against two major clustering families that preceded it:
 
 1. *Partitioning / Medoid Methods (PAM & CLARANS):* Partitioning Around Medoids (PAM) @kaufman1990pam and its randomized large-scale extension CLARANS @ng2002clarans select $k$ representative medoids and assign every object to its nearest medoid, minimizing total dissimilarity. *Limitations:* (i) the user must know the true cluster count $k$ in advance; (ii) nearest-medoid assignment induces convex Voronoi partitions, failing on non-convex shapes such as nested rings or interlocking arcs; (iii) every point is forced into a cluster, offering no explicit noise handling; and (iv) CLARANS assumes all objects fit in main memory and scales poorly ($O(n^2)$) on large databases.
-2. *Hierarchical Single-Link Clustering (SLINK):* Single-link agglomerative clustering @sibson1973slink merges clusters based on the minimum pairwise distance between any two points across clusters, effectively cutting a minimum spanning tree at a distance threshold. *Limitations:* without a minimum local density requirement, a sparse bridge of outlier points can link two distinct dense clusters into one (*chaining effect*), and computing/storing the full dendrogram or pairwise distance matrix is $O(n^2)$ in naive settings.
+2. *Hierarchical Agglomerative Clustering ($D_"min"$ / Single-Link):* Ester et al. @ester1996dbscan critique agglomerative hierarchical methods (such as the $D_"min"$ termination criterion @kaufman1990pam, corresponding to single-link clustering @sibson1973slink), which merge clusters based on minimum pairwise distance across clusters. *Limitations:* (i) choosing a single global termination threshold $D_"min"$ that neither merges distinct clusters nor splits a single cluster is difficult; (ii) without a minimum local density requirement, a sparse bridge of outlier points links distinct dense clusters (*chaining effect*); and (iii) runtime is $O(n^2)$ (while Sibson's SLINK reduces memory to $O(n)$, naive distance-matrix or full-dendrogram implementations require $O(n^2)$ storage).
 
 === Main Contributions
 
-The paper's contributions span three categories:
-- *Theoretical:* Formalizes density-based clustering via `Eps`-neighborhoods, core/border points, density-reachability, and density-connectivity, and proves Lemmas 1 and 2 guaranteeing that any cluster is uniquely and completely recovered starting from any of its core points.
-- *Technical / Algorithmic:* Introduces the `DBSCAN` and `ExpandCluster` algorithms backed by a spatial index (R\*-tree) to achieve $O(n log n)$ average runtime, alongside the sorted $k$-dist graph heuristic for estimating `Eps` with minimal domain knowledge.
-- *Empirical:* Demonstrates on synthetic 2D databases (DB1–3) that DBSCAN recovers non-convex and nested clusters with noise where CLARANS fails, and shows on SEQUOIA 2000 (1,252–6,256 points) that DBSCAN scales nearly linearly while outperforming CLARANS by $245times$–$1013times$.
+Relative to prior partitioning (PAM/CLARANS) and hierarchical ($D_"min"$) methods, the paper's contributions introduce three new advances:
+- *Theoretical (new density-based cluster formalization):* Unlike Voronoi/medoid objectives or distance-only linkage, Ester et al. formalize clusters as maximal density-connected sets via `Eps`-neighborhoods, core/border points, and density-reachability, proving Lemmas 1 and 2 so any cluster is uniquely and completely recovered from any of its core points.
+- *Technical / Algorithmic (new $O(n log n)$ region-query architecture and heuristic):* Introduces the `DBSCAN` and `ExpandCluster` algorithms decoupled from spatial indexing (R\*-tree) to achieve $O(n log n)$ average runtime—improving on CLARANS's $O(n^2)$ scaling—alongside the sorted $k$-dist graph heuristic for estimating `Eps` without prior knowledge of $k$.
+- *Empirical (new non-convex and scaling benchmarks):* Demonstrates on synthetic 2D databases (DB1–3) that DBSCAN discovers non-convex and nested clusters with explicit noise rejection where CLARANS splits clusters, and shows on SEQUOIA 2000 (1,252–6,256 points) that DBSCAN scales nearly linearly while outperforming CLARANS by $245times$–$1013times$.
 
 === Formal Definitions and Notation
 
@@ -98,7 +98,46 @@ points in $D$ that belong to none of them.
   caption: [Self-drawn end-to-end DBSCAN data flow: spatial indexing, sequential scan, core-point check, and breadth-first `ExpandCluster`.],
 ) <fig:dbscan-pipeline>
 
-As shown in @fig:dbscan-pipeline, DBSCAN iterates sequentially over all points in $D$. Unclassified points with fewer than `"MinPts"` neighbors are temporarily marked `NOISE`; unclassified core points initiate a new cluster via `ExpandCluster`, which uses a breadth-first queue to collect all density-reachable points (reclaiming `NOISE` border points without re-expanding them).
+As shown in @fig:dbscan-pipeline, DBSCAN iterates sequentially over all points in $D$. Unclassified points with fewer than `MinPts` neighbors are temporarily marked `NOISE`; unclassified core points initiate a new cluster via `ExpandCluster`, which uses a breadth-first queue to collect all density-reachable points (reclaiming `NOISE` border points without re-expanding them).
+
+#figure(
+  block(
+    fill: luma(248),
+    stroke: luma(210),
+    inset: 8pt,
+    radius: 4pt,
+    width: 100%,
+    ```
+    DBSCAN(SetOfPoints, Eps, MinPts):
+      ClusterId := nextId(NOISE)
+      for Point in SetOfPoints:
+        if Point.ClId == UNCLASSIFIED:
+          if ExpandCluster(SetOfPoints, Point, ClusterId, Eps, MinPts):
+            ClusterId := nextId(ClusterId)
+
+    ExpandCluster(SetOfPoints, Point, ClId, Eps, MinPts):
+      seeds := SetOfPoints.regionQuery(Point, Eps)
+      if |seeds| < MinPts:
+        SetOfPoints.changeClId(Point, NOISE)
+        return False
+      else:
+        SetOfPoints.changeClIds(seeds, ClId)
+        seeds.delete(Point)
+        while seeds is not empty:
+          currentP := seeds.first()
+          result := SetOfPoints.regionQuery(currentP, Eps)
+          if |result| >= MinPts:
+            for resultP in result:
+              if resultP.ClId in {UNCLASSIFIED, NOISE}:
+                if resultP.ClId == UNCLASSIFIED:
+                  seeds.append(resultP)
+                SetOfPoints.changeClId(resultP, ClId)
+          seeds.delete(currentP)
+        return True
+    ```,
+  ),
+  caption: [Pseudocode of `DBSCAN` and `ExpandCluster` following Ester et al. @ester1996dbscan (Section 4.1).],
+) <alg:dbscan>
 
 The two lemmas below justify the expansion strategy of DBSCAN: a cluster can be
 recovered by starting from any of its core points and collecting everything
@@ -152,11 +191,15 @@ cost of two parameters and a single global $epsilon$ shared by all clusters.
 === Summary of Original Paper Experiments
 
 Ester et al. @ester1996dbscan evaluate DBSCAN along two axes:
-- *Effectiveness (DB1–DB3 vs. CLARANS):* Using `"MinPts" = 4` and `"Eps"` chosen from the sorted 4-dist graph, DBSCAN visually recovers all non-convex shapes (four clusters of varying sizes/shapes in DB1, interlocking shapes in DB2, and four clusters of different shapes/sizes in DB3) while isolating uniform noise. CLARANS ($k = 4$) splits elongated/curved clusters across Voronoi boundaries and absorbs noise points.
+- *Effectiveness (DB1–DB3 vs. CLARANS):* Using `MinPts = 4` and `Eps` chosen from the sorted 4-dist graph, DBSCAN visually recovers all non-convex shapes (four ball-shaped clusters of varying sizes in DB1, four non-convex clusters in DB2, and four clusters of different shapes and sizes with 10% noise in DB3) while isolating uniform noise. CLARANS ($k = 4$) splits elongated/curved clusters across Voronoi boundaries and absorbs noise points.
 - *Efficiency (SEQUOIA 2000 Benchmark):* On 2D spatial subsets of size 1,252 to 6,256, R\*-tree-indexed DBSCAN scales from 3.1 s to 17.8 s ($5.7times$ growth), whereas CLARANS scales from 758 s to 18,029 s ($23.8times$ growth)—making DBSCAN $245times$ to $1013times$ faster on their 1996 hardware.
 
 === Connection to Course Fundamentals
 // Owner: M4
+
+*Density-level-set estimation.* From a non-parametric density estimation perspective, the core-point condition is equivalent to thresholding a uniform-kernel (Parzen-window) density estimator:
+$ hat(p)(x) = 1 / (n V_d epsilon^d) sum_(i=1)^n bb(1)(norm(x - x_i) <= epsilon) , $
+where $V_d$ is the volume of the $d$-dimensional unit ball. Thus, $|N_epsilon (p)| >= "MinPts"$ holds if and only if $hat(p)(p) >= lambda := "MinPts" / (n V_d epsilon^d)$. DBSCAN therefore approximates the connected components of the upper density level set ${x | hat(p)(x) >= lambda}$ at a single global threshold $lambda$. This formulation connects directly to non-parametric density estimation in CSC14005 and explains why variable-density clusters require hierarchical level-set extraction across $lambda$ (as in HDBSCAN @campello2013hdbscan).
 
 *Unsupervised learning and cluster representation.* DBSCAN, $k$-means, and $k$-medoids all infer groups from unlabeled observations.
 Both prototype-based methods take $k$ as input and assign each observation to its nearest representative.
@@ -188,12 +231,12 @@ A single global setting can therefore struggle when dense and sparse clusters co
 
 1. *Arbitrary-shape discovery and explicit noise robustness:* Unlike centroid/medoid methods, DBSCAN imposes no convexity assumption and isolates outliers as `-1`. Our reproduction confirms this advantage: DBSCAN achieves `ARI = 0.977` on interlocking arcs (DB2) and `0.941` on concentric rings (DB3), compared to `0.281` and `-0.000` for CLARANS (@sec:results).
 2. *No prior cluster count $k$:* The number of clusters emerges naturally from connected dense components, avoiding model-selection sweeps over $k$ when cluster cardinality is unknown.
-3. *Sub-quadratic scaling in low dimensions:* Decoupling clustering logic from `RegionQuery` allows a spatial index (R\*-tree or KD-tree) to reduce empirical scaling from $O(n^2)$ to $O(n log n)$ on 2D spatial data, corroborated by our KD-tree speedup over brute force in @sec:results.
+3. *Sub-quadratic scaling in low dimensions:* Decoupling clustering logic from `RegionQuery` allows a spatial index (R\*-tree or KD-tree) to reduce empirical scaling from $O(n^2)$ to $O(n log n)$ on 2D spatial data when neighborhoods remain $O(1)$, corroborated by our large-$n$ scaling experiment in @sec:results.
 
 === Testable Limitations and Implicit Assumptions
 
-1. *Single global density threshold (`Eps`, `MinPts`):* DBSCAN assumes all meaningful clusters share a comparable minimum density. When a dataset contains both tight dense clusters and a diffuse sparse cluster, no single `Eps` can separate the dense pair while preserving the sparse group (verified in @sec:bonus).
-2. *High-dimensional distance concentration and index degradation:* As dimensionality grows, Euclidean distances concentrate (@beyer1999nearest), collapsing the gap between nearest and farthest neighbors and degrading KD-tree pruning toward $O(n^2)$ (verified from $d = 2$ to $512$ in @sec:bonus).
+1. *Single global density threshold (`Eps`, `MinPts`):* DBSCAN assumes all meaningful clusters share a comparable minimum density. When a dataset contains both tight dense clusters and a diffuse sparse cluster, no single `Eps` recovers all three cleanly: at the best compromise in our sweep (`Eps = 0.08, MinPts = 4`), the dense pair remains separated but `28.3%` of the sparse cluster is lost as noise and the sparse region fragments (`8` clusters total) (verified in @sec:bonus).
+2. *High-dimensional distance concentration and index degradation:* As dimensionality grows, Euclidean distances concentrate (@beyer1999nearest), collapsing the gap between nearest and farthest neighbors and degrading KD-tree pruning toward $O(n^2)$ (distance contrast collapse, ARI degradation, and KD-tree slowdown relative to brute force are verified from $d = 2$ to $512$ in @sec:bonus).
 3. *Hyperparameter sensitivity and border-point order dependence:* Small shifts in `Eps` or `MinPts` can abruptly merge or fragment clusters, and border points reachable from multiple clusters are claimed by whichever cluster is expanded first (verified by `test_border_point_assignment_depends_on_scan_order` and the 32-point sensitivity grid in @sec:bonus).
 
 === Proposed Improvements Linked to Limitations
@@ -202,4 +245,6 @@ To address the *single global density threshold* limitation, *OPTICS* @ankerst19
 
 === Team Critical Perspective
 
-DBSCAN remains a strong default for 2D/3D spatial and low-dimensional tabular clustering when cluster shapes are non-convex and outlier rejection matters. In modern ML pipelines, however, its single-radius assumption and sensitivity to feature scaling mean it should be paired with standardized features, $k$-dist inspection, or upgraded to HDBSCAN when clusters exhibit heterogeneous densities.
+DBSCAN remains a strong default for 2D/3D spatial and low-dimensional tabular clustering when cluster shapes are non-convex and explicit outlier rejection matters. Its core-point check prevents the single-linkage chaining effect while avoiding the convex Voronoi bias of $k$-means and CLARANS, and its decoupling of `RegionQuery` from cluster expansion makes it straightforward to accelerate with spatial indices.
+
+At the same time, our reproduction and bonus experiments highlight three practical boundaries for modern ML pipelines. First, when clusters have heterogeneous densities, fixed-`Eps` DBSCAN faces an unavoidable trade-off between losing sparse clusters and merging dense ones; upgrading to HDBSCAN (or tuned OPTICS) resolves this cleanly without committing to a single density level set. Second, when clusters are roughly elliptical and overlap in feature space (as in Palmer Penguins), density-based boundaries can merge adjacent modes and underperform prototype or probabilistic models such as $k$-means and Gaussian Mixture Models. Third, in high-dimensional spaces, distance concentration invalidates both Euclidean neighborhood thresholds and KD-tree pruning, so dimensionality reduction must precede density-based clustering. Finally, evaluation metrics like standard ARI can flatter degenerate settings that discard an entire sparse cluster as `-1` noise, making noise-aware metrics (such as singleton-noise ARI and per-cluster noise ratios) essential alongside $k$-dist inspection.

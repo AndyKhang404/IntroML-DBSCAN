@@ -45,6 +45,7 @@ class CLARANS:
         self.random_state = int(random_state)
         self.labels_: NDArray[np.intp] | None = None
         self.medoid_indices_: NDArray[np.intp] | None = None
+        self.n_distance_evals_: int = 0
 
     def fit(self, X: ArrayLike) -> CLARANS:
         """Fit CLARANS medoids on ``X`` using randomized one-medoid swaps."""
@@ -63,6 +64,7 @@ class CLARANS:
         medoids = rng.choice(n_samples, size=self.n_clusters, replace=False)
         best_cost = np.inf
         best_medoids = medoids.copy()
+        distance_evals = 0
         max_neighbor = self.max_neighbor or max(
             250, self.n_clusters * (n_samples - self.n_clusters)
         )
@@ -70,6 +72,7 @@ class CLARANS:
         for _ in range(self.num_local):
             medoids = rng.choice(n_samples, size=self.n_clusters, replace=False)
             distances = self._distances(points, medoids)
+            distance_evals += n_samples * self.n_clusters
             cost = float(distances.min(axis=1).sum())
             neighbor = 0
 
@@ -84,6 +87,7 @@ class CLARANS:
                     break
                 replacement = int(rng.choice(candidates))
                 candidate_dist = np.linalg.norm(points - points[replacement], axis=1)
+                distance_evals += n_samples
 
                 without_slot = distances.copy()
                 without_slot[:, medoid_slot] = np.inf
@@ -103,6 +107,8 @@ class CLARANS:
                 best_medoids = medoids.copy()
 
         final_distances = self._distances(points, best_medoids)
+        distance_evals += n_samples * self.n_clusters
+        self.n_distance_evals_ = distance_evals
         self.medoid_indices_ = np.asarray(best_medoids, dtype=np.intp)
         self.labels_ = final_distances.argmin(axis=1).astype(np.intp)
         return self
