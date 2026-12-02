@@ -54,30 +54,33 @@ auxiliary standard component.
 
 === Mapping to the Paper
 
-#table(
-  columns: (auto, 1fr, 1.7fr),
-  align: (left, left, left),
-  inset: 4pt,
-  [*Paper element*], [*Formal object*], [*Implementation*],
-  [Definition 1],
-    [$N_epsilon (p) = {q in D | "dist"(p, q) <= epsilon}$],
-    [`_make_region_query` returns the indices of all points within `eps`, the point itself included],
-  [Definition 2],
-    [Core point: $|N_epsilon (p)| >= "MinPts"$],
-    [`_expand_cluster` compares the neighborhood size with `min_pts` and records `is_core`],
-  [Definitions 3--5],
-    [Density-reachability, density-connectivity, cluster],
-    [Breadth-first expansion of the queue: every core point reached from the seed contributes its neighborhood; Lemma 2 justifies starting from any core point],
-  [Algorithm 1, outer loop],
-    [Sequential scan over $D$],
-    [`fit` scans samples in index order and opens a new cluster only when an `UNCLASSIFIED` point is a core point],
-  [`ExpandCluster`],
-    [Seed expansion],
-    [`_expand_cluster` marks noise, labels the seeds, and processes the queue],
-  [Section 4.2],
-    [Sorted $k$-dist graph],
-    [`compute_sorted_k_distances`, `suggest_eps_from_noise_ratio`, `detect_kdist_valley_index`],
-)
+#figure(
+  table(
+    columns: (auto, 1fr, 1.7fr),
+    align: (left, left, left),
+    inset: 4pt,
+    [*Paper element*], [*Formal object*], [*Implementation*],
+    [Definition 1],
+      [$N_epsilon (p) = {q in D | "dist"(p, q) <= epsilon}$],
+      [`_make_region_query` returns the indices of all points within `eps`, the point itself included],
+    [Definition 2],
+      [Core point: $|N_epsilon (p)| >= "MinPts"$],
+      [`_expand_cluster` compares the neighborhood size with `min_pts` and records `is_core`],
+    [Definitions 3--5],
+      [Density-reachability, density-connectivity, cluster],
+      [Breadth-first expansion of the queue: every core point reached from the seed contributes its neighborhood; Lemma 2 justifies starting from any core point],
+    [Algorithm 1, outer loop],
+      [Sequential scan over $D$],
+      [`fit` scans samples in index order and opens a new cluster only when an `UNCLASSIFIED` point is a core point],
+    [`ExpandCluster`],
+      [Seed expansion],
+      [`_expand_cluster` marks noise, labels the seeds, and processes the queue],
+    [Section 4.2],
+      [Sorted $k$-dist graph],
+      [`compute_sorted_k_distances`, `suggest_eps_from_noise_ratio`, `detect_kdist_valley_index`],
+  ),
+  caption: [Mapping between formal DBSCAN paper elements and our from-scratch implementation.],
+) <tbl:mapping>
 
 The label bookkeeping mirrors the paper: `UNCLASSIFIED = -2` for points not yet
 visited, `NOISE_LABEL = -1` for points already proven non-core, and `0, 1, ...`
@@ -198,18 +201,21 @@ reported separately so that a high partition score does not hide a different
 noise decision. The table below gives the measured comparison for
 seed 42; the exact values are exported in `Source/results/effectiveness.csv`.
 
-#table(
-  columns: (auto, auto, auto, auto, auto, auto),
-  align: center,
-  inset: 4pt,
-  [*Dataset*], [*Method*], [*ARI*], [*NMI*], [*Clusters*], [*Noise*],
-  [DB1], [DBSCAN], [0.924], [0.895], [4], [10.0%],
-  [DB1], [CLARANS], [0.860], [0.846], [4], [0.0%],
-  [DB2], [DBSCAN], [0.977], [0.937], [2], [3.7%],
-  [DB2], [CLARANS], [0.281], [0.226], [2], [0.0%],
-  [DB3], [DBSCAN], [0.941], [0.892], [2], [5.2%],
-  [DB3], [CLARANS], [-0.000], [0.001], [2], [0.0%],
-)
+#figure(
+  table(
+    columns: (auto, auto, auto, auto, auto, auto),
+    align: center,
+    inset: 4pt,
+    [*Dataset*], [*Method*], [*ARI*], [*NMI*], [*Clusters*], [*Noise*],
+    [DB1], [DBSCAN], [0.924], [0.895], [4], [10.0%],
+    [DB1], [CLARANS], [0.860], [0.846], [4], [0.0%],
+    [DB2], [DBSCAN], [0.977], [0.937], [2], [3.7%],
+    [DB2], [CLARANS], [0.281], [0.226], [2], [0.0%],
+    [DB3], [DBSCAN], [0.941], [0.892], [2], [5.2%],
+    [DB3], [CLARANS], [-0.000], [0.001], [2], [0.0%],
+  ),
+  caption: [Effectiveness comparison between DBSCAN and CLARANS on synthetic DB1–3 (seed 42).],
+) <tbl:effectiveness>
 
 #figure(
   grid(
@@ -272,17 +278,20 @@ is meaningful only for this implementation and machine. CLARANS has a
 different objective and randomized search budget, so its timings are a
 baseline trend rather than an algorithmically identical workload.
 
-#table(
-  columns: (auto, auto, auto, auto),
-  align: center,
-  inset: 4pt,
-  [*Points*], [*DBSCAN brute (s)*], [*DBSCAN KD-tree (s)*], [*CLARANS (s)*],
-  [1,252], [0.045], [0.044], [0.006],
-  [2,503], [0.125], [0.160], [0.018],
-  [3,910], [0.252], [0.182], [0.025],
-  [5,213], [0.411], [0.271], [0.030],
-  [6,256], [0.515], [0.362], [0.017],
-)
+#figure(
+  table(
+    columns: (auto, auto, auto, auto),
+    align: center,
+    inset: 4pt,
+    [*Points*], [*DBSCAN brute (s)*], [*DBSCAN KD-tree (s)*], [*CLARANS (s)*],
+    [1,252], [0.045], [0.044], [0.006],
+    [2,503], [0.125], [0.160], [0.018],
+    [3,910], [0.252], [0.182], [0.025],
+    [5,213], [0.411], [0.271], [0.030],
+    [6,256], [0.515], [0.362], [0.017],
+  ),
+  caption: [Measured runtime (seconds, mean of 3 repeats after 1 warmup) across SEQUOIA 2000 sample sizes.],
+) <tbl:runtime>
 
 #figure(
   image("../figures/runtime_scaling.png", width: 72%),

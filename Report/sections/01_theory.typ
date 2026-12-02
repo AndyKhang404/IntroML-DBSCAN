@@ -37,17 +37,20 @@ of clusters $k$. Its output is a set of clusters of arbitrary shape together
 with a noise set, so the method must decide both the partition and which points
 do not belong to any cluster.
 
-#table(
-  columns: (auto, 1fr),
-  align: (left, left),
-  inset: 4pt,
-  [*Symbol*], [*Meaning*],
-  [$D$], [finite set of $n$ points],
-  [$epsilon$], [neighborhood radius, written `Eps` in the pseudocode],
-  [$"MinPts"$], [minimum neighborhood size for a core point],
-  [$N_epsilon (p)$], [$epsilon$-neighborhood of $p$],
-  [$"dist"(dot, dot)$], [distance function used for all neighborhoods],
-)
+#figure(
+  table(
+    columns: (auto, 1fr),
+    align: (left, left),
+    inset: 4pt,
+    [*Symbol*], [*Meaning*],
+    [$D$], [finite set of $n$ points],
+    [$epsilon$], [neighborhood radius, written `Eps` in the pseudocode],
+    [$"MinPts"$], [minimum neighborhood size for a core point],
+    [$N_epsilon (p)$], [$epsilon$-neighborhood of $p$],
+    [$"dist"(dot, dot)$], [distance function used for all neighborhoods],
+  ),
+  caption: [Summary of notation used in the formal DBSCAN definitions.],
+) <tbl:notation>
 
 *Definition 1 (Eps-neighborhood).* The $epsilon$-neighborhood of a point
 $p in D$ is

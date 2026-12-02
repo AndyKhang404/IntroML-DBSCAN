@@ -52,6 +52,10 @@
 
 #v(1em)
 #outline(indent: auto)
+#v(0.8em)
+#outline(title: [Tables], target: figure.where(kind: table))
+#v(0.8em)
+#outline(title: [Figures], target: figure.where(kind: image))
 #pagebreak()
 
 #include "sections/01_theory.typ"
