@@ -82,7 +82,7 @@ auxiliary standard component.
 The label bookkeeping mirrors the paper: `UNCLASSIFIED = -2` for points not yet
 visited, `NOISE_LABEL = -1` for points already proven non-core, and `0, 1, ...`
 for clusters. `core_sample_indices_` is stored in ascending order, the same
-convention as `sklearn.cluster.DBSCAN` [@pedregosa2011scikit], which makes the
+convention as `sklearn.cluster.DBSCAN` @pedregosa2011scikit, which makes the
 equivalence tests straightforward. Following the paper's recommendation for
 two-dimensional data, the defaults are `min_pts = 4` and `k = 4`.
 
@@ -120,7 +120,7 @@ a redundant region query.
 queue and labels a point at insertion time, so an unclassified point can enter
 the queue at most once; no separate "visited" set is required.
 
-*Spatial index.* The paper assumes an R\*-tree [@beckmann1990rstar] inside a
+*Spatial index.* The paper assumes an R\*-tree @beckmann1990rstar inside a
 spatial database system. This project substitutes an in-memory
 `scipy.spatial.KDTree`, which answers the same exact radius query. The DBSCAN
 logic itself is written from scratch.
@@ -163,7 +163,7 @@ with the paper and with scikit-learn.
 === Validation against scikit-learn
 
 The test suite in `Source/tests/test_dbscan.py` compares the implementation
-with `sklearn.cluster.DBSCAN` [@pedregosa2011scikit] on four synthetic datasets
+with `sklearn.cluster.DBSCAN` @pedregosa2011scikit on four synthetic datasets
 (Gaussian blobs, two moons, concentric circles, and uniform noise) with several
 `(eps, min_pts)` settings and both neighborhood strategies. For every run it
 asserts exact equality of the label vector and of `core_sample_indices_`, not
