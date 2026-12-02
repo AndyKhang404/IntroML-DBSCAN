@@ -22,6 +22,8 @@
 #show link: set text(fill: rgb("#1d4ed8"))
 #show ref: set text(fill: rgb("#0f766e"))
 #show raw.where(block: false): set text(fill: rgb("#9a3412"))
+#show table.cell: set align(horizon)
+#show table: set block(breakable: false)
 
 // Title Block
 #align(center)[
