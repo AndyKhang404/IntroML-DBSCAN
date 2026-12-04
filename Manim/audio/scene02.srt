@@ -15,38 +15,38 @@ The point p itself is included, because its distance to itself is zero.
 A point is core if its neighborhood contains at least MinPts points.
 
 5
-00:00:21,394 --> 00:00:26,921
-On the left, the teal point is core: the circle around it contains enough neighbors.
+00:00:21,394 --> 00:00:29,684
+At the bottom-left, the teal point is core: the circle around it contains enough neighbors, and those neighbors are also part of its dense region.
 
 6
-00:00:26,921 --> 00:00:33,342
+00:00:29,684 --> 00:00:36,105
 A border point is not core, but it lies in the neighborhood of a core point, so it joins that cluster.
 
 7
-00:00:33,342 --> 00:00:35,881
+00:00:36,105 --> 00:00:38,644
 The orange point is border.
 
 8
-00:00:35,881 --> 00:00:39,434
+00:00:38,644 --> 00:00:42,197
 A noise point is neither core nor a border point.
 
 9
-00:00:39,434 --> 00:00:43,894
+00:00:42,197 --> 00:00:46,657
 The grey point has too few neighbors, and no dense region claims it.
 
 10
-00:00:43,894 --> 00:00:50,105
+00:00:46,657 --> 00:00:52,868
 Notice that the same epsilon is used everywhere, and the point itself counts toward MinPts.
 
 11
-00:00:50,105 --> 00:01:00,263
-Those two conventions explain why the algorithm can start from any core point, and why the reported neighborhood size is the number of points inside the circle, including p.
+00:00:52,868 --> 00:00:58,052
+The neighborhood size is the number of points inside the circle, including p.
 
 12
-00:01:00,263 --> 00:01:04,657
+00:00:58,052 --> 00:01:02,447
 This local test is the entire foundation of the algorithm.
 
 13
-00:01:04,657 --> 00:01:08,986
+00:01:02,447 --> 00:01:06,776
 There is no global objective and no fixed number of clusters.
 

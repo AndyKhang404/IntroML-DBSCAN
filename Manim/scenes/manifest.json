@@ -14,7 +14,7 @@
       "class": "IntroScene",
       "title": "Why density-based clustering",
       "target_seconds": 60,
-      "actual_seconds": 47.033,
+      "actual_seconds": 47.0,
       "data_assets": [
         "db2.csv"
       ],
@@ -30,7 +30,7 @@
       "class": "DefinitionsScene",
       "title": "Core, border, and noise points",
       "target_seconds": 90,
-      "actual_seconds": 69.333,
+      "actual_seconds": 67.133,
       "data_assets": [
         "db1.csv"
       ],
@@ -60,7 +60,7 @@
       "class": "AlgorithmScene",
       "title": "RegionQuery and cluster expansion",
       "target_seconds": 90,
-      "actual_seconds": 67.067,
+      "actual_seconds": 71.2,
       "data_assets": [
         "algorithm_points.csv"
       ],
@@ -75,7 +75,7 @@
       "class": "KDistScene",
       "title": "Choosing Eps from the sorted k-dist graph",
       "target_seconds": 60,
-      "actual_seconds": 48.7,
+      "actual_seconds": 62.7,
       "data_assets": [
         "kdist_db2.csv"
       ],
@@ -90,7 +90,7 @@
       "class": "LimitationsScene",
       "title": "Limitations, alternatives, and references",
       "target_seconds": 60,
-      "actual_seconds": 56.8,
+      "actual_seconds": 80.5,
       "data_assets": [
         "db1.csv",
         "db3.csv"

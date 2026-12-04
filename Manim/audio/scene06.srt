@@ -1,40 +1,60 @@
 1
-00:00:00,100 --> 00:00:03,484
-DBSCAN has two important limitations.
+00:00:00,100 --> 00:00:03,256
+The reproduction gives a clear picture.
 
 2
-00:00:03,434 --> 00:00:07,605
-First, one global epsilon must serve every cluster.
+00:00:03,206 --> 00:00:10,625
+On DB1, DBSCAN reaches ARI zero point nine two four, while CLARANS reaches zero point eight six zero.
 
 3
-00:00:07,605 --> 00:00:15,052
-A dense cluster and a sparse cluster may need different radii, so a single value can merge one pair and fragment another.
+00:00:10,625 --> 00:00:17,024
+On DB2, the gap widens: zero point nine seven seven versus zero point two eight one.
 
 4
-00:00:15,052 --> 00:00:24,868
-Second, in high-dimensional spaces, pairwise distances concentrate: the nearest and farthest neighbors look increasingly similar, so epsilon loses contrast.
+00:00:17,024 --> 00:00:23,559
+On DB3, DBSCAN reaches zero point nine four one, while CLARANS is essentially zero.
 
 5
-00:00:24,868 --> 00:00:30,526
-The paper's experiments are low-dimensional and spatial, where density is meaningful.
+00:00:23,559 --> 00:00:30,149
+These are synthetic analogues, and CLARANS uses k equal to two for DB2 and DB3.
 
 6
-00:00:30,526 --> 00:00:37,026
-For varying density, OPTICS and HDBSCAN extend the idea by tracking reachability across scales.
+00:00:30,149 --> 00:00:35,312
+DBSCAN also reports explicit noise; CLARANS assigns every point.
 
 7
-00:00:37,026 --> 00:00:43,986
-In practice, tune epsilon and MinPts, inspect the k-dist graph, and use a spatial index.
+00:00:35,312 --> 00:00:38,274
+Two limitations matter most.
 
 8
-00:00:43,986 --> 00:00:51,605
-DBSCAN remains a strong baseline because it makes few assumptions: no fixed k, arbitrary shapes, and explicit noise.
+00:00:38,274 --> 00:00:46,032
+First, one global epsilon must serve every cluster, so a dense cluster and a sparse cluster may need different radii.
 
 9
-00:00:51,605 --> 00:00:54,276
-The references are on screen.
+00:00:46,032 --> 00:00:51,888
+Second, high-dimensional distances concentrate, so epsilon loses contrast.
 
 10
-00:00:54,276 --> 00:00:56,460
+00:00:51,888 --> 00:00:56,168
+The paper's experiments are low-dimensional and spatial.
+
+11
+00:00:56,168 --> 00:01:03,355
+OPTICS orders points by reachability across scales, and HDBSCAN builds a hierarchy of density clusters.
+
+12
+00:01:03,355 --> 00:01:08,668
+In practice, tune epsilon and MinPts and use a spatial index.
+
+13
+00:01:08,668 --> 00:01:15,149
+DBSCAN remains a strong baseline: no fixed k, arbitrary shapes, and explicit noise.
+
+14
+00:01:15,149 --> 00:01:17,907
+The references are on screen.
+
+15
+00:01:17,907 --> 00:01:20,163
 Thank you for watching.
 

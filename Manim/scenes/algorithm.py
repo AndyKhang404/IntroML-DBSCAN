@@ -100,18 +100,28 @@ class AlgorithmScene(DBSCANScene):
                 self.play(
                     current_dot.animate.set_color(color),
                     Create(ring),
-                    run_time=0.22,
+                    run_time=0.34,
                 )
-                self.play(FadeOut(ring), run_time=0.10)
-                if step_index % 4 == 0 or remaining == 0:
+                self.play(FadeOut(ring), run_time=0.14)
+                if step_index % 2 == 0 or remaining == 0:
                     self.play(FadeOut(queue_text), FadeIn(new_queue), run_time=0.18)
                     queue_text = new_queue
-                self.wait(0.03)
+                self.wait(0.12)
 
         final_labels = body("Repeat until every point\nis classified", 20, CORAL)
-        final_labels.next_to(queue_text, DOWN, aligned_edge=LEFT, buff=0.45)
+        final_labels.next_to(queue_text, DOWN, aligned_edge=LEFT, buff=0.35)
         self.play(Write(final_labels), run_time=0.8)
+
+        complexity = VGroup(
+            body("Brute force: O(n²)", 19, CORAL),
+            body("Spatial index: O(n log n)", 19, TEAL),
+            body("Space: O(n)", 19, BLUE),
+            body("Paper: R*-tree  |  Reproduction: KD-tree", 15, GREY),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        complexity.next_to(final_labels, DOWN, aligned_edge=LEFT, buff=0.35)
+        self.play(FadeIn(complexity), run_time=0.8)
+
         citation = source("Ester et al., KDD-96, Section 4.1")
         self.play(FadeIn(citation), run_time=0.5)
-        self.wait(2.0)
+        self.wait(5.0)
         self.finish("04", 90.0)

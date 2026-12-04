@@ -13,8 +13,8 @@ from typing import Any
 import numpy as np
 from manim import (
     DOWN,
+    LEFT,
     ORIGIN,
-    RIGHT,
     UP,
     Axes,
     Dot,
@@ -26,7 +26,7 @@ from manim import (
 MANIM_ROOT = Path(__file__).resolve().parents[1]
 SCENE_DATA_DIR = MANIM_ROOT / "assets" / "scene_data"
 
-FONT = "DejaVu Sans"
+FONT = "Noto Sans"
 BACKGROUND = "#0B1020"
 TEAL = "#2EC4B6"
 ORANGE = "#FF9F1C"
@@ -35,6 +35,7 @@ GOLD = "#F4D35E"
 CORAL = "#EF476F"
 BLUE = "#4CC9F0"
 GREY = "#9CA3AF"
+LIGHT_GREY = "#C8CDD8"
 WHITE = "#F8FAFC"
 
 LABEL_COLORS = (TEAL, ORANGE, PURPLE, GOLD, BLUE, CORAL)
@@ -85,9 +86,12 @@ def label_color(label: int) -> str:
 
 
 def title(text: str, font_size: int = 42) -> Text:
-    return Text(text, font=FONT, font_size=font_size, color=WHITE, weight="BOLD").to_edge(
-        UP, buff=0.38
+    heading = Text(
+        text, font=FONT, font_size=font_size, color=WHITE, weight="BOLD"
     )
+    if heading.width > 12.4:
+        heading.scale_to_fit_width(12.4)
+    return heading.to_edge(UP, buff=0.38)
 
 
 def body(text: str, font_size: int = 28, color: str = WHITE) -> Text:
@@ -95,8 +99,10 @@ def body(text: str, font_size: int = 28, color: str = WHITE) -> Text:
 
 
 def source(text: str) -> Text:
-    return Text(f"Source: {text}", font=FONT, font_size=18, color=GREY).to_corner(
-        DOWN + RIGHT, buff=0.22
+    return (
+        Text(f"Source: {text}", font=FONT, font_size=15, color=GREY)
+        .to_corner(DOWN + LEFT, buff=0.28)
+        .shift(UP * 1.05)
     )
 
 

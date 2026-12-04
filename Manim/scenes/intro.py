@@ -63,7 +63,7 @@ class IntroScene(DBSCANScene):
             stroke_width=3,
             dash_length=0.16,
         )
-        cut_label = body("convex split", 20, WHITE).next_to(cut, RIGHT, buff=0.12)
+        cut_label = body("convex split", 20, WHITE).next_to(cut, RIGHT, buff=0.25)
 
         self.play(FadeIn(left_title), FadeIn(convex_cloud), run_time=1.4)
         self.play(Create(cut), FadeIn(cut_label), run_time=1.0)
@@ -71,9 +71,9 @@ class IntroScene(DBSCANScene):
         self.play(FadeIn(right_title), FadeIn(dbscan_cloud), run_time=1.4)
 
         left_note = body("one straight boundary\ntears the arcs apart", 22, ORANGE)
-        left_note.next_to(left_center + DOWN * 2.05, DOWN, buff=0.05)
+        left_note.next_to(left_center + DOWN * 1.58, DOWN, buff=0.05)
         right_note = body("arbitrary shapes\n+ explicit noise", 22, TEAL)
-        right_note.next_to(right_center + DOWN * 2.05, DOWN, buff=0.05)
+        right_note.next_to(right_center + DOWN * 1.58, DOWN, buff=0.05)
         self.play(FadeIn(left_note), FadeIn(right_note), run_time=1.0)
 
         citation = source("Ester et al., KDD-96; Ng & Han, CLARANS 2002")

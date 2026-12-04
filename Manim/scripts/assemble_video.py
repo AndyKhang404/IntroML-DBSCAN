@@ -44,6 +44,28 @@ def media_duration(path: Path) -> float:
     return float(result.stdout.strip())
 
 
+def split_words(text: str, max_chars: int) -> list[str]:
+    """Split text into chunks of at most ``max_chars`` characters."""
+    chunks: list[str] = []
+    current: list[str] = []
+    for word in text.split():
+        candidate = " ".join([*current, word])
+        if current and len(candidate) > max_chars:
+            chunks.append(" ".join(current))
+            current = [word]
+        else:
+            current.append(word)
+    if current:
+        chunks.append(" ".join(current))
+    return chunks
+
+
+def cue_groups(text: str, width: int = 48) -> list[str]:
+    """Group wrapped lines into cues of at most two visual lines."""
+    lines = split_words(text, width)
+    return ["\n".join(lines[index : index + 2]) for index in range(0, len(lines), 2)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -98,8 +120,25 @@ def main() -> None:
                 cue.start = last_end
             if cue.end <= cue.start:
                 cue.end = cue.start + timedelta(milliseconds=200)
-            last_end = cue.end
-            merged.append(cue)
+            text = " ".join(cue.content.split())
+            chunks = cue_groups(text)
+            total_chars = max(1, sum(len(chunk) for chunk in chunks))
+            cursor = cue.start
+            total_seconds = (cue.end - cue.start).total_seconds()
+            for chunk in chunks:
+                share = len(chunk) / total_chars
+                start = cursor
+                end = cursor + timedelta(seconds=total_seconds * share)
+                merged.append(
+                    srt.Subtitle(
+                        index=0,
+                        start=start,
+                        end=end,
+                        content=chunk,
+                    )
+                )
+                cursor = end
+                last_end = end
         offset += durations[scene_id]
 
     SUBTITLE_DIR.mkdir(parents=True, exist_ok=True)

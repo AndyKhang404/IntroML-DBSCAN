@@ -71,10 +71,10 @@ The full validation guide lives in
 
 ## Produced Output (2026-12-03)
 
-- Burned-in final: `Manim/media/final.mp4` (1920x1080, 30 fps, ~5:57, AAC audio).
+- Burned-in final: `Manim/media/final.mp4` (1920x1080, 30 fps, ~6:37, AAC audio).
 - Soft-subtitle final: `Manim/media/final_soft.mp4` (same video with an English
   `mov_text` subtitle track).
-- Subtitle source: `Manim/subtitles/full.srt` (71 cues, ≥99% runtime coverage).
+- Subtitle source: `Manim/subtitles/full.srt` (96 cues, ≥99% runtime coverage).
 - Per-scene narration: `Manim/audio/scene01.mp3` … `scene06.mp3` with matching
   `.srt` files.
 - Scene timings: `Manim/scenes/durations.json`; manifest scene status is

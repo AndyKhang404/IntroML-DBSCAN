@@ -51,14 +51,18 @@ When the queue is empty, the cluster is complete.
 The scan then continues, and only unclassified core points can start another cluster.
 
 14
-00:00:54,921 --> 00:01:00,394
-With a spatial index such as a KD-tree, the average cost is about n log n.
+00:00:54,921 --> 00:01:00,131
+The paper uses an R*-tree; our reproduction uses a KD-tree.
 
 15
-00:01:00,394 --> 00:01:03,421
-The brute-force version is n squared.
+00:01:00,131 --> 00:01:04,526
+With a spatial index, the average cost is about n log n.
 
 16
-00:01:03,421 --> 00:01:06,710
+00:01:04,526 --> 00:01:07,552
+The brute-force version is n squared.
+
+17
+00:01:07,552 --> 00:01:10,842
 Space is linear in the number of points.
 

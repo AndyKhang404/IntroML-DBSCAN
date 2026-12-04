@@ -27,14 +27,22 @@ The curve usually has a knee.
 Ester and colleagues propose choosing epsilon at that knee: everything to the left is a candidate for noise, and everything to the right is dense enough to cluster.
 
 8
-00:00:32,750 --> 00:00:39,868
-For the second synthetic database with k equal to four, the knee gives epsilon about zero point zero two five.
+00:00:32,750 --> 00:00:37,697
+Recall that N epsilon includes p, while k-dist excludes it.
 
 9
-00:00:39,868 --> 00:00:43,013
-This is a heuristic, not a proof.
+00:00:37,697 --> 00:00:46,065
+With MinPts equal to four, epsilon equal to the 4-dist gives a neighborhood of five points: four neighbors plus p itself.
 
 10
-00:00:43,013 --> 00:00:48,394
+00:00:46,065 --> 00:00:53,828
+For our synthetic analogue of DB2, with k equal to four, the knee gives epsilon about zero point zero two five.
+
+11
+00:00:53,828 --> 00:00:56,973
+This is a heuristic, not a proof.
+
+12
+00:00:56,973 --> 00:01:02,355
 The knee can be ambiguous, and one global epsilon may not fit every cluster.
 

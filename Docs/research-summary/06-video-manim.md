@@ -17,7 +17,7 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 |---|---|
 | File burn-in | `Manim/media/final.mp4` |
 | File subtitle track | `Manim/media/final_soft.mp4` |
-| Thời lượng | **5:57** (357.4 giây) |
+| Thời lượng | **6:37** (397.0 giây) |
 | Độ phân giải | 1920×1080 |
 | Tỉ lệ | 16:9 |
 | FPS | 30 |
@@ -25,19 +25,19 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 | Audio | AAC, 44.1 kHz, stereo |
 | Narration | `edge-tts`, voice `en-US-GuyNeural` |
 | Phụ đề | Burn-in + `Manim/subtitles/full.srt` |
-| Số cue phụ đề | 71 |
-| Coverage | 99.25% runtime |
+| Số cue phụ đề | 96 |
+| Coverage | 99.32% runtime |
 
 ## 3. Storyboard 6 scene
 
 | Scene | Thời gian | Nội dung | File |
 |---|---|---|---|
 | 01 | 0:00–0:47 | Vì sao k-means/CLARANS sai với hình cong và noise | `Manim/scenes/intro.py` |
-| 02 | 0:47–1:56 | Epsilon-neighborhood, core / border / noise | `Manim/scenes/definitions.py` |
-| 03 | 1:56–3:05 | Direct reachability, density-reachability, density-connectivity | `Manim/scenes/reachability.py` |
-| 04 | 3:05–4:12 | RegionQuery, queue, ExpandCluster | `Manim/scenes/algorithm.py` |
-| 05 | 4:12–5:01 | Sorted 4-dist, knee, chọn Eps ≈ 0.025 | `Manim/scenes/kdist.py` |
-| 06 | 5:01–5:57 | Varying density, high-dimensional, OPTICS/HDBSCAN, references | `Manim/scenes/limitations.py` |
+| 02 | 0:47–1:54 | Epsilon-neighborhood, core / border / noise | `Manim/scenes/definitions.py` |
+| 03 | 1:54–3:02 | Direct reachability, density-reachability, density-connectivity | `Manim/scenes/reachability.py` |
+| 04 | 3:02–4:14 | RegionQuery, queue, ExpandCluster | `Manim/scenes/algorithm.py` |
+| 05 | 4:14–5:16 | Sorted 4-dist, knee, chọn Eps ≈ 0.025 | `Manim/scenes/kdist.py` |
+| 06 | 5:16–6:37 | Reproduction results, varying density, high-dimensional, OPTICS/HDBSCAN, references | `Manim/scenes/limitations.py` |
 
 ![Tổng quan 6 scene](images/00_scene_overview.png)
 
@@ -89,7 +89,13 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 - Bên trái knee: ứng viên noise; bên phải: vùng dày.
 - Citation: Ester et al. 1996, Section 4.2.
 
-### Scene 06 — Limitations + References
+### Scene 06 — Results, Limitations + References
+
+![Scene 06 — reproduction results](images/scene06_results.png)
+
+- Bảng ARI DBSCAN vs CLARANS trên DB1–DB3.
+- Ghi rõ đây là synthetic analogue, không phải dữ liệu gốc của paper.
+- DB2/DB3 dùng `k=2` cho CLARANS.
 
 ![Scene 06 — limitations](images/scene06_limitations.png)
 
@@ -98,7 +104,7 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 - Một `Eps` toàn cục không phù hợp mật độ thay đổi.
 - High-dimensional distance concentration.
 - Alternatives: OPTICS, HDBSCAN.
-- Reference list ở cuối video.
+- Reference list ở cuối video; tiêu đề được fade out trước khi hiện references.
 
 ## 4. Narration
 
@@ -228,7 +234,7 @@ mpv Manim/media/final.mp4
 
 ## 8. Đối chiếu yêu cầu môn học
 
-- [x] 5–10 phút → 5:57.
+- [x] 5–10 phút → 6:37.
 - [x] Manim, hình ảnh tự dựng.
 - [x] Không dùng ảnh từ paper.
 - [x] Citation trên màn hình.
