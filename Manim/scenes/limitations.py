@@ -130,6 +130,7 @@ class LimitationsScene(DBSCANScene):
         )
         right_title = body("Distance concentration", 24, BLUE).next_to(axes, UP, buff=0.10)
         x_label = body("normalized distance", 15, GREY).next_to(axes.x_axis, DOWN, buff=0.06)
+        y_label = body("density", 16, GREY).next_to(axes.y_axis, LEFT, buff=0.20)
         legend = VGroup(
             body("2-D: spread out", 15, BLUE),
             body("50-D: distances bunch together", 15, CORAL),
@@ -145,6 +146,7 @@ class LimitationsScene(DBSCANScene):
             Create(low_graph),
             Create(high_graph),
             FadeIn(x_label),
+            FadeIn(y_label),
             run_time=1.8,
         )
         self.play(FadeIn(legend), run_time=0.7)
@@ -165,6 +167,7 @@ class LimitationsScene(DBSCANScene):
             low_graph,
             high_graph,
             x_label,
+            y_label,
             legend,
             citation,
         )
