@@ -242,8 +242,8 @@ mpv Manim/media/final.mp4
 - [x] AI voice rõ ràng.
 - [x] Phụ đề xuyên suốt.
 - [x] Tối thiểu 1080p, 16:9.
-- [ ] Upload public + hashtag.
-- [ ] Cập nhật `url.txt` và Video URL trong report.
+- [x] Upload public + hashtag.
+- [x] Cập nhật `url.txt` và Video URL trong report (`https://youtu.be/hRRClo_x6BM`).
 
 Chi tiết checklist: xem `Docs/video-qa-checklist.md`.
 

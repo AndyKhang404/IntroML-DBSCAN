@@ -1,6 +1,6 @@
 # Video QA Checklist — DBSCAN (CSC14005)
 
-Tài liệu này liệt kê những gì đang có trong đồ án và dùng để đối chiếu video với yêu cầu của môn học. Cập nhật lần cuối: **2026-12-03**.
+Tài liệu này liệt kê những gì đang có trong đồ án và dùng để đối chiếu video với yêu cầu của môn học. Cập nhật lần cuối: **2026-12-04**.
 
 ## 1. Kết luận nhanh
 
@@ -13,11 +13,11 @@ Tài liệu này liệt kê những gì đang có trong đồ án và dùng đ�
 | Trích dẫn trên màn hình + references cuối video | **Đạt** — citation ở từng scene, reference list ở scene 06 |
 | Thuyết minh | **Đạt** — AI voice `edge-tts` (`en-US-GuyNeural`) |
 | Phụ đề xuyên suốt | **Đạt** — burn-in + SRT, coverage 99.33% |
-| Đăng tải công khai + hashtag bắt buộc | **Chưa đạt** — chưa upload; `url.txt` vẫn là placeholder |
+| Đăng tải công khai + hashtag bắt buộc | **Đạt** — https://youtu.be/hRRClo_x6BM |
 | Mã nguồn Manim chạy được | **Đạt** — đã render lại toàn bộ 6 scene |
 | Khai báo AI | **Đạt** — `Docs/ai-usage/M5.md` + `Report/sections/05_ai_use.typ` |
 
-**Kết luận:** video đã đạt các yêu cầu kỹ thuật và nội dung chính. Việc còn thiếu duy nhất để nộp là **upload public và cập nhật URL thật**.
+**Kết luận:** video đã đạt các yêu cầu kỹ thuật, nội dung và đã có URL public. Gói nộp bài đã được tạo sẵn trong `Submission/`.
 
 ## 2. File video và media
 
@@ -83,10 +83,10 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 
 ### 4.4. Đăng tải
 
-- [ ] Video được đăng **công khai** trên mạng xã hội.
-- [ ] Có đủ hashtag: `#fithcmus #machinelearning #ai #ml`.
-- [ ] `url.txt` chứa URL public thật (hiện vẫn là placeholder).
-- [ ] `Report/main.typ` cập nhật Video URL sau khi upload.
+- [x] Video được đăng **công khai** trên mạng xã hội.
+- [x] Có đủ hashtag: `#fithcmus #machinelearning #ai #ml`.
+- [x] `url.txt` chứa URL public thật.
+- [x] `Report/main.typ` đã cập nhật Video URL.
 
 ## 5. Những gì đang có trong đồ án
 
@@ -160,8 +160,8 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 | `Source/` | Có |
 | `Manim/` | Có |
 | `Report/Report.pdf` | Có |
-| `url.txt` | **Chưa có URL thật** |
-| Tên file nộp `MSSV1_MSSV2_...` | Chưa tạo file nén cuối |
+| `url.txt` | **Đã có URL public** |
+| Tên file nộp `MSSV1_MSSV2_...` | **Đã tạo** `Submission/24127052_24127345_24127342_24127201_24127346.zip` (3.5 MB) |
 
 ## 6. Cách tự kiểm tra video
 
@@ -232,11 +232,11 @@ pytest: 39 passed
 
 ## 7. Việc còn lại trước khi nộp
 
-- [ ] Upload `Manim/media/final.mp4` lên YouTube/Facebook ở chế độ **Public**.
-- [ ] Thêm hashtag `#fithcmus #machinelearning #ai #ml` vào title/description.
-- [ ] Dán URL public vào `url.txt` (chỉ một URL, bỏ comment/placeholder).
-- [ ] Nhờ M1 cập nhật `Report/main.typ` mục **Video URL**.
-- [ ] Đóng gói file nộp theo mẫu `MSSV1_MSSV2_...` hoặc nộp link Google Drive nếu >25MB.
+- [x] Upload `Manim/media/final.mp4` lên YouTube/Facebook ở chế độ **Public**.
+- [x] Thêm hashtag `#fithcmus #machinelearning #ai #ml` vào title/description.
+- [x] Dán URL public vào `url.txt` (chỉ một URL, bỏ comment/placeholder).
+- [x] Nhờ M1 cập nhật `Report/main.typ` mục **Video URL**.
+- [x] Đóng gói file nộp theo mẫu `MSSV1_MSSV2_...`; file zip 3.5 MB (<25 MB).
 - [ ] Kiểm tra lại các mục report còn TODO: §1.1.1, §1.1.3 (M1), course links/`03_bonus.typ` (M4), `04_team.typ` còn `TBD`.
 
 ## 8. Ghi chú kỹ thuật

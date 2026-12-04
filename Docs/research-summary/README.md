@@ -12,7 +12,8 @@ Folder này tổng hợp lại toàn bộ kiến thức chính của đồ án *
 - **Chọn `Eps`:** dùng đồ thị `k-dist` đã sắp xếp giảm dần, chọn “knee”; paper dùng `MinPts = 4`, `k = 4` cho dữ liệu 2D.
 - **Kết quả trong repo:** DBSCAN vượt CLARANS rõ ở DB2/DB3 (cụm cong/không lồi); DB1 chỉ nhỉnh hơn. Runtime trên dữ liệu thay thế 2D không tái tạo đúng thứ tự thời gian của paper 1996.
 - **Video:** 6 scene, 6:36, 1920×1080, tiếng Anh, phụ đề burn-in + SRT.
-- **Còn thiếu để nộp:** upload public, cập nhật `url.txt` và Video URL trong report.
+- **Video public:** https://youtu.be/hRRClo_x6BM
+- **Gói nộp bài:** `Submission/24127052_24127345_24127342_24127201_24127346.zip`.
 
 ## Mục lục
 

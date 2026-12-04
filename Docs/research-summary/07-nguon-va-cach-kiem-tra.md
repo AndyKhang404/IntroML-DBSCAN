@@ -219,12 +219,7 @@ Vì knee tự động không tách tốt hai vòng; cần quan sát partition. �
 
 ### 5.12. “Video đã nộp được chưa?”
 
-Chưa. Còn thiếu:
-
-- upload public,
-- hashtag `#fithcmus #machinelearning #ai #ml`,
-- cập nhật `url.txt`,
-- cập nhật Video URL trong `Report/main.typ`.
+Đã upload public tại `https://youtu.be/hRRClo_x6BM`. Đã cập nhật `url.txt`, `Report/main.typ` và gói nộp bài.
 
 ## 6. Trạng thái các phần của đồ án
 
@@ -238,8 +233,8 @@ Chưa. Còn thiếu:
 | Report course links | Còn TODO của M4 |
 | Report team table | Còn `TBD` |
 | Video | Đã render, đạt yêu cầu kỹ thuật |
-| Upload public | Chưa |
-| `url.txt` | Placeholder |
+| Upload public | Đã có URL public |
+| `url.txt` | Đã có URL public |
 | AI usage M5 | Đã log coding + TTS |
 
 ## 7. Cách đọc folder này
