@@ -11,7 +11,7 @@ Folder này tổng hợp lại toàn bộ kiến thức chính của đồ án *
 - **Độ phức tạp:** brute-force `O(n²)`; có spatial index (R*-tree/KD-tree) trung bình `O(n log n)` ở chiều thấp; bộ nhớ `O(n)`.
 - **Chọn `Eps`:** dùng đồ thị `k-dist` đã sắp xếp giảm dần, chọn “knee”; paper dùng `MinPts = 4`, `k = 4` cho dữ liệu 2D.
 - **Kết quả trong repo:** DBSCAN vượt CLARANS rõ ở DB2/DB3 (cụm cong/không lồi); DB1 chỉ nhỉnh hơn. Runtime trên dữ liệu thay thế 2D không tái tạo đúng thứ tự thời gian của paper 1996.
-- **Video:** 6 scene, 6:37, 1920×1080, tiếng Anh, phụ đề burn-in + SRT.
+- **Video:** 6 scene, 6:36, 1920×1080, tiếng Anh, phụ đề burn-in + SRT.
 - **Còn thiếu để nộp:** upload public, cập nhật `url.txt` và Video URL trong report.
 
 ## Mục lục

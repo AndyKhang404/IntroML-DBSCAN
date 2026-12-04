@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from datetime import timedelta
 from pathlib import Path
@@ -60,10 +61,40 @@ def split_words(text: str, max_chars: int) -> list[str]:
     return chunks
 
 
-def cue_groups(text: str, width: int = 48) -> list[str]:
-    """Group wrapped lines into cues of at most two visual lines."""
-    lines = split_words(text, width)
-    return ["\n".join(lines[index : index + 2]) for index in range(0, len(lines), 2)]
+def cue_groups(text: str, width: int = 56) -> list[str]:
+    """Group clauses into cues of at most two visual lines.
+
+    Splitting on punctuation first keeps most cues from ending mid-clause.
+    """
+    clauses = re.split(r"(?<=[,;:.!?])\s+", text)
+    groups: list[str] = []
+    current = ""
+    for clause in clauses:
+        candidate = f"{current} {clause}".strip()
+        if current and len(split_words(candidate, width)) > 2:
+            groups.append(current)
+            current = clause
+        else:
+            current = candidate
+    if current:
+        groups.append(current)
+
+    merged: list[str] = []
+    for group in groups:
+        if merged and len(group.split()) <= 3:
+            candidate = f"{merged[-1]} {group}"
+            if len(split_words(candidate, width)) <= 2:
+                merged[-1] = candidate
+                continue
+        merged.append(group)
+
+    result: list[str] = []
+    for group in merged:
+        lines = split_words(group, width)
+        result.extend(
+            "\n".join(lines[index : index + 2]) for index in range(0, len(lines), 2)
+        )
+    return result
 
 
 def main() -> None:

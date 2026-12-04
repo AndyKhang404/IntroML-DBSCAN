@@ -40,7 +40,7 @@ class DefinitionsScene(DBSCANScene):
         points, labels = load_points("db1.csv")
         eps = 0.045
         min_pts = 4
-        scale = 4.8
+        scale = 4.3
 
         distances = np.linalg.norm(points[:, None, :] - points[None, :, :], axis=2)
         core = (distances <= eps).sum(axis=1) >= min_pts
@@ -68,7 +68,7 @@ class DefinitionsScene(DBSCANScene):
             points,
             np.full(points.shape[0], -1, dtype=np.intp),
             scale=scale,
-            center=np.array(LEFT * 2.8 + DOWN * 0.20),
+            center=np.array(LEFT * 2.8 + UP * 0.05),
             radius=0.030,
         )
 
@@ -98,10 +98,6 @@ class DefinitionsScene(DBSCANScene):
             noise_dot.get_center()
         )
         neighbors = VGroup(*[cloud[int(i)] for i in np.where(distances[core_id] <= eps)[0]])
-        count_text = body(
-            f"|Nε(p)| = {core_count} ≥ MinPts = {min_pts}", 19, TEAL
-        ).next_to(core_ring, UP, buff=0.10)
-
         legend_core = VGroup(
             Text("●", font="Noto Sans", font_size=26, color=TEAL),
             body("core: enough neighbors", 22, TEAL),
@@ -119,6 +115,10 @@ class DefinitionsScene(DBSCANScene):
         )
         legend.move_to(RIGHT * 3.9 + DOWN * 0.10)
 
+        count_text = body(
+            f"|Nε(p)| = {core_count} ≥ MinPts = {min_pts}", 19, TEAL
+        )
+        count_text.next_to(legend, UP, buff=0.35).align_to(legend, LEFT)
         note = body("p itself is included in Nε(p).", 19, CORAL)
         note.next_to(legend, DOWN, buff=0.30).align_to(legend, LEFT)
 
@@ -127,7 +127,8 @@ class DefinitionsScene(DBSCANScene):
         self.play(Create(core_ring), run_time=1.0)
         self.play(neighbors.animate.set_color(TEAL), run_time=1.0)
         self.play(Indicate(neighbors, color=TEAL, scale_factor=1.18), run_time=1.0)
-        self.play(Create(core_halo), FadeIn(count_text), FadeIn(legend_core), run_time=0.7)
+        self.play(Create(core_halo), FadeIn(legend_core), run_time=0.7)
+        self.play(FadeIn(count_text), run_time=0.5)
         self.wait(4.0)
 
         self.play(border_dot.animate.set_color(ORANGE).scale(1.6), run_time=0.7)

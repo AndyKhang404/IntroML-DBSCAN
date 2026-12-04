@@ -14,7 +14,7 @@
       "class": "IntroScene",
       "title": "Why density-based clustering",
       "target_seconds": 60,
-      "actual_seconds": 47.0,
+      "actual_seconds": 47.033,
       "data_assets": [
         "db2.csv"
       ],
@@ -30,7 +30,7 @@
       "class": "DefinitionsScene",
       "title": "Core, border, and noise points",
       "target_seconds": 90,
-      "actual_seconds": 67.133,
+      "actual_seconds": 67.1,
       "data_assets": [
         "db1.csv"
       ],
@@ -45,7 +45,7 @@
       "class": "ReachabilityScene",
       "title": "Density-reachability and connectivity",
       "target_seconds": 90,
-      "actual_seconds": 68.5,
+      "actual_seconds": 67.633,
       "data_assets": [
         "algorithm_points.csv"
       ],
@@ -60,7 +60,7 @@
       "class": "AlgorithmScene",
       "title": "RegionQuery and cluster expansion",
       "target_seconds": 90,
-      "actual_seconds": 71.2,
+      "actual_seconds": 71.167,
       "data_assets": [
         "algorithm_points.csv"
       ],

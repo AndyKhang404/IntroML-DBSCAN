@@ -124,7 +124,7 @@ class KDistScene(DBSCANScene):
 
         note = body("k = 4, synthetic analogue of DB2", 16, GREY)
         note.next_to(min_pts_note, DOWN, buff=0.08)
-        citation = source("Ester et al., KDD-96, Section 4.2")
+        citation = source("Ester et al., KDD-96, Section 4.2", right=True)
         self.play(FadeIn(note), FadeIn(citation), run_time=0.6)
         self.wait(4.0)
         self.finish("05", 60.0)

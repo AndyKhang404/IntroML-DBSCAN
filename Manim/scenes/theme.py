@@ -15,6 +15,7 @@ from manim import (
     DOWN,
     LEFT,
     ORIGIN,
+    RIGHT,
     UP,
     Axes,
     Dot,
@@ -98,12 +99,10 @@ def body(text: str, font_size: int = 28, color: str = WHITE) -> Text:
     return Text(text, font=FONT, font_size=font_size, color=color)
 
 
-def source(text: str) -> Text:
-    return (
-        Text(f"Source: {text}", font=FONT, font_size=15, color=GREY)
-        .to_corner(DOWN + LEFT, buff=0.28)
-        .shift(UP * 1.05)
-    )
+def source(text: str, *, right: bool = False) -> Text:
+    label = Text(f"Source: {text}", font=FONT, font_size=15, color=GREY)
+    corner = DOWN + RIGHT if right else DOWN + LEFT
+    return label.to_corner(corner, buff=0.28).shift(UP * 1.20)
 
 
 def point_cloud(

@@ -17,7 +17,7 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 |---|---|
 | File burn-in | `Manim/media/final.mp4` |
 | File subtitle track | `Manim/media/final_soft.mp4` |
-| Thời lượng | **6:37** (397.0 giây) |
+| Thời lượng | **6:36** (396.1 giây) |
 | Độ phân giải | 1920×1080 |
 | Tỉ lệ | 16:9 |
 | FPS | 30 |
@@ -25,8 +25,8 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 | Audio | AAC, 44.1 kHz, stereo |
 | Narration | `edge-tts`, voice `en-US-GuyNeural` |
 | Phụ đề | Burn-in + `Manim/subtitles/full.srt` |
-| Số cue phụ đề | 96 |
-| Coverage | 99.32% runtime |
+| Số cue phụ đề | 84 |
+| Coverage | 99.33% runtime |
 
 ## 3. Storyboard 6 scene
 
@@ -35,9 +35,9 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 | 01 | 0:00–0:47 | Vì sao k-means/CLARANS sai với hình cong và noise | `Manim/scenes/intro.py` |
 | 02 | 0:47–1:54 | Epsilon-neighborhood, core / border / noise | `Manim/scenes/definitions.py` |
 | 03 | 1:54–3:02 | Direct reachability, density-reachability, density-connectivity | `Manim/scenes/reachability.py` |
-| 04 | 3:02–4:14 | RegionQuery, queue, ExpandCluster | `Manim/scenes/algorithm.py` |
-| 05 | 4:14–5:16 | Sorted 4-dist, knee, chọn Eps ≈ 0.025 | `Manim/scenes/kdist.py` |
-| 06 | 5:16–6:37 | Reproduction results, varying density, high-dimensional, OPTICS/HDBSCAN, references | `Manim/scenes/limitations.py` |
+| 04 | 3:02–4:13 | RegionQuery, queue, ExpandCluster | `Manim/scenes/algorithm.py` |
+| 05 | 4:13–5:16 | Sorted 4-dist, knee, chọn Eps ≈ 0.025 | `Manim/scenes/kdist.py` |
+| 06 | 5:16–6:36 | Reproduction results, varying density, high-dimensional, OPTICS/HDBSCAN, references | `Manim/scenes/limitations.py` |
 
 ![Tổng quan 6 scene](images/00_scene_overview.png)
 
@@ -68,7 +68,7 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 - `q → p`: directly density-reachable.
 - `q → p → r`: density-reachable.
 - `p` và `s`: density-connected qua core `o`.
-- Citation: Ester et al. 1996, Definitions 3–5.
+- Citation: Ester et al. 1996, Definitions 3–7, Lemmas 1–2.
 
 ### Scene 04 — Algorithm
 
@@ -234,7 +234,7 @@ mpv Manim/media/final.mp4
 
 ## 8. Đối chiếu yêu cầu môn học
 
-- [x] 5–10 phút → 6:37.
+- [x] 5–10 phút → 6:36.
 - [x] Manim, hình ảnh tự dựng.
 - [x] Không dùng ảnh từ paper.
 - [x] Citation trên màn hình.

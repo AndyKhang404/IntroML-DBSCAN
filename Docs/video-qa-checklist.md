@@ -6,13 +6,13 @@ Tài liệu này liệt kê những gì đang có trong đồ án và dùng đ�
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Video dài 5–10 phút | **Đạt** — 6:37 (397.0 giây) |
+| Video dài 5–10 phút | **Đạt** — 6:36 (396.1 giây) |
 | Độ phân giải tối thiểu 1080p, khung 16:9 | **Đạt** — 1920×1080, 16:9, 30 fps |
 | Dựng bằng Manim | **Đạt** — 6 scene trong `Manim/scenes/` |
 | Hình ảnh tự dựng, không chèn ảnh từ paper | **Đạt** — toàn bộ point cloud/đồ thị được vẽ bằng Manim |
 | Trích dẫn trên màn hình + references cuối video | **Đạt** — citation ở từng scene, reference list ở scene 06 |
 | Thuyết minh | **Đạt** — AI voice `edge-tts` (`en-US-GuyNeural`) |
-| Phụ đề xuyên suốt | **Đạt** — burn-in + SRT, coverage 99.32% |
+| Phụ đề xuyên suốt | **Đạt** — burn-in + SRT, coverage 99.33% |
 | Đăng tải công khai + hashtag bắt buộc | **Chưa đạt** — chưa upload; `url.txt` vẫn là placeholder |
 | Mã nguồn Manim chạy được | **Đạt** — đã render lại toàn bộ 6 scene |
 | Khai báo AI | **Đạt** — `Docs/ai-usage/M5.md` + `Report/sections/05_ai_use.typ` |
@@ -25,7 +25,7 @@ Tài liệu này liệt kê những gì đang có trong đồ án và dùng đ�
 |---|---|
 | `Manim/media/final.mp4` | Bản final có phụ đề burn-in |
 | `Manim/media/final_soft.mp4` | Bản final có subtitle track rời (`mov_text`) |
-| `Manim/subtitles/full.srt` | Phụ đề hợp nhất, 96 cue |
+| `Manim/subtitles/full.srt` | Phụ đề hợp nhất, 84 cue |
 | `Manim/audio/scene01.mp3` … `scene06.mp3` | Narration từng scene |
 | `Manim/audio/scene01.srt` … `scene06.srt` | Phụ đề gốc từng scene |
 | `Manim/audio/scene01.txt` … `scene06.txt` | Text narration từng scene |
@@ -33,7 +33,7 @@ Tài liệu này liệt kê những gì đang có trong đồ án và dùng đ�
 Thông số `final.mp4`:
 
 ```text
-Duration : 397.033 s (6:37)
+Duration : 396.133 s (6:36)
 Video    : H.264, 1920x1080, 30 fps, yuv420p
 Audio    : AAC, 44100 Hz, stereo, ≈ -16.1 LUFS
 Subtitle : burn-in; bản final_soft.mp4 có thêm mov_text
@@ -45,10 +45,10 @@ Subtitle : burn-in; bản final_soft.mp4 có thêm mov_text
 |---|---|---|---|
 | 01 | 0:00–0:47 | Vì sao k-means/CLARANS sai với hình cong và noise; so sánh với DBSCAN | Ester et al. 1996; Ng & Han 2002 |
 | 02 | 0:47–1:54 | Epsilon-neighborhood; core / border / noise | Ester et al. 1996, Definitions 1–3 |
-| 03 | 1:54–3:02 | Direct reachability, density-reachability, density-connectivity | Ester et al. 1996, Definitions 3–5 |
-| 04 | 3:02–4:14 | RegionQuery, seed queue, ExpandCluster | Ester et al. 1996, Section 4.1 |
-| 05 | 4:14–5:16 | Sorted 4-dist graph, knee, chọn Eps ≈ 0.025 | Ester et al. 1996, Section 4.2 |
-| 06 | 5:16–6:37 | Reproduction results, varying density, distance concentration, OPTICS/HDBSCAN, references | Ester et al. 1996; Ng & Han 2002; Beckmann et al. 1990; Ankerst et al. 1999; Pedregosa et al. 2011; Campello et al. 2013 |
+| 03 | 1:54–3:02 | Direct reachability, density-reachability, density-connectivity | Ester et al. 1996, Definitions 3–7, Lemmas 1–2 |
+| 04 | 3:02–4:13 | RegionQuery, seed queue, ExpandCluster | Ester et al. 1996, Section 4.1 |
+| 05 | 4:13–5:16 | Sorted 4-dist graph, knee, chọn Eps ≈ 0.025 | Ester et al. 1996, Section 4.2 |
+| 06 | 5:16–6:36 | Reproduction results, varying density, distance concentration, OPTICS/HDBSCAN, references | Ester et al. 1996; Ng & Han 2002; Beckmann et al. 1990; Ankerst et al. 1999; Pedregosa et al. 2011; Campello et al. 2013 |
 
 ## 4. Đối chiếu yêu cầu môn học
 
@@ -56,7 +56,7 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 
 ### 4.1. Thời lượng và định dạng
 
-- [x] Video dài **5–10 phút** → 6:37.
+- [x] Video dài **5–10 phút** → 6:36.
 - [x] Độ phân giải **tối thiểu 1080p** → 1920×1080.
 - [x] Khung hình **16:9** cho YouTube/Facebook.
 - [x] Định dạng file phát được phổ biến → MP4/H.264/AAC.
@@ -79,7 +79,7 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 - [x] Ngôn ngữ thuyết minh: tiếng Anh (môn học cho phép tự chọn).
 - [x] **Phụ đề xuyên suốt** video.
 - [x] Có cả bản burn-in và file `.srt` rời.
-- [x] Coverage phụ đề **99.32%** runtime (yêu cầu nội bộ ≥99%).
+- [x] Coverage phụ đề **99.33%** runtime (yêu cầu nội bộ ≥99%).
 
 ### 4.4. Đăng tải
 
@@ -179,7 +179,7 @@ Kỳ vọng:
 width=1920
 height=1080
 r_frame_rate=30/1
-duration≈397.0
+duration≈396.1
 ```
 
 ### 6.2. Kiểm tra phụ đề
@@ -189,14 +189,14 @@ python - <<'PY'
 import srt
 from pathlib import Path
 cues = list(srt.parse(Path("Manim/subtitles/full.srt").read_text()))
-total = 397.033
+total = 396.133
 covered = sum((c.end - c.start).total_seconds() for c in cues)
 print("cues:", len(cues))
 print("coverage:", covered / total * 100)
 PY
 ```
 
-Kỳ vọng: khoảng **96 cue**, coverage **>99%**.
+Kỳ vọng: khoảng **84 cue**, coverage **>99%**.
 
 ### 6.3. Xem video
 

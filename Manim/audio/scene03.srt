@@ -31,22 +31,22 @@ Finally, two points are density-connected if some point o can reach both of them
 This relation is symmetric.
 
 9
-00:00:39,157 --> 00:00:45,947
-Density-connectivity is what lets two border points belong to the same cluster even when neither can reach the other.
+00:00:39,157 --> 00:00:45,078
+Density-connectivity lets two border points share a cluster even when neither reaches the other.
 
 10
-00:00:45,947 --> 00:00:50,302
+00:00:45,078 --> 00:00:49,434
 A cluster is a maximal set of density-connected points.
 
 11
-00:00:50,302 --> 00:00:58,842
+00:00:49,434 --> 00:00:57,973
 Maximality means that every point reachable from a member is already inside, and connectivity means every pair shares a common core source.
 
 12
-00:00:58,842 --> 00:01:01,631
+00:00:57,973 --> 00:01:00,763
 Noise is everything left outside.
 
 13
-00:01:01,631 --> 00:01:08,131
+00:01:00,763 --> 00:01:07,263
 The two lemmas in the paper show that expanding from any core point recovers exactly one whole cluster.
 

@@ -15,6 +15,7 @@ from manim import (
     Create,
     FadeIn,
     FadeOut,
+    Text,
     VGroup,
     Write,
 )
@@ -100,28 +101,37 @@ class AlgorithmScene(DBSCANScene):
                 self.play(
                     current_dot.animate.set_color(color),
                     Create(ring),
-                    run_time=0.34,
+                    run_time=0.55,
                 )
-                self.play(FadeOut(ring), run_time=0.14)
+                self.play(FadeOut(ring), run_time=0.20)
                 if step_index % 2 == 0 or remaining == 0:
                     self.play(FadeOut(queue_text), FadeIn(new_queue), run_time=0.18)
                     queue_text = new_queue
-                self.wait(0.12)
+                self.wait(0.35)
 
-        final_labels = body("Repeat until every point\nis classified", 20, CORAL)
+        final_labels = Text(
+            "Repeat until every point\nis classified",
+            font="Noto Sans",
+            font_size=20,
+            color=CORAL,
+            line_spacing=1.3,
+        )
         final_labels.next_to(queue_text, DOWN, aligned_edge=LEFT, buff=0.35)
         self.play(Write(final_labels), run_time=0.8)
 
+        # Let the queue story finish before replacing the right-hand panel.
+        self.wait(12.0)
+        self.play(FadeOut(steps), FadeOut(queue_text), FadeOut(final_labels), run_time=0.8)
+
         complexity = VGroup(
-            body("Brute force: O(n²)", 19, CORAL),
-            body("Spatial index: O(n log n)", 19, TEAL),
-            body("Space: O(n)", 19, BLUE),
-            body("Paper: R*-tree  |  Reproduction: KD-tree", 15, GREY),
-        ).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        complexity.next_to(final_labels, DOWN, aligned_edge=LEFT, buff=0.35)
+            body("Brute force: O(n²)", 30, CORAL),
+            body("Spatial index: O(n log n)", 30, TEAL),
+            body("Space: O(n)", 30, BLUE),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.30)
+        complexity.to_edge(RIGHT, buff=0.65).set_y(0.55)
         self.play(FadeIn(complexity), run_time=0.8)
 
         citation = source("Ester et al., KDD-96, Section 4.1")
         self.play(FadeIn(citation), run_time=0.5)
-        self.wait(5.0)
+        self.wait(4.0)
         self.finish("04", 90.0)

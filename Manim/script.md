@@ -1,6 +1,6 @@
 # Video Storyboard & Narration Script
 
-- **Target length**: 5–10 minutes (delivered ~6:37; the table below keeps the planning budget)
+- **Target length**: 5–10 minutes (delivered ~6:36; the table below keeps the planning budget)
 - **Format**: 1080p, 16:9 (YouTube)
 - **Language**: English narration (AI voice: `edge-tts`, `en-US-GuyNeural`) + burn-in and SRT subtitles
 - **Required hashtags**: `#fithcmus #machinelearning #ai #ml`
@@ -32,7 +32,7 @@ DBSCAN is built from one local object: the epsilon-neighborhood. For a point p, 
 
 <!-- scene03 -->
 
-Now connect these neighborhoods. A point p is directly density-reachable from q if p lies in q's epsilon-neighborhood and q is a core point. This relation is not symmetric: a core point can reach a border point, but the border point cannot reach back. Density-reachability follows a chain of direct steps. Here q reaches p, and p reaches r, so r is density-reachable from q. A border point at the end of a chain is reachable, but it cannot extend the chain. Finally, two points are density-connected if some point o can reach both of them. This relation is symmetric. Density-connectivity is what lets two border points belong to the same cluster even when neither can reach the other. A cluster is a maximal set of density-connected points. Maximality means that every point reachable from a member is already inside, and connectivity means every pair shares a common core source. Noise is everything left outside. The two lemmas in the paper show that expanding from any core point recovers exactly one whole cluster.
+Now connect these neighborhoods. A point p is directly density-reachable from q if p lies in q's epsilon-neighborhood and q is a core point. This relation is not symmetric: a core point can reach a border point, but the border point cannot reach back. Density-reachability follows a chain of direct steps. Here q reaches p, and p reaches r, so r is density-reachable from q. A border point at the end of a chain is reachable, but it cannot extend the chain. Finally, two points are density-connected if some point o can reach both of them. This relation is symmetric. Density-connectivity lets two border points share a cluster even when neither reaches the other. A cluster is a maximal set of density-connected points. Maximality means that every point reachable from a member is already inside, and connectivity means every pair shares a common core source. Noise is everything left outside. The two lemmas in the paper show that expanding from any core point recovers exactly one whole cluster.
 
 ## Scene 04 — Algorithm
 

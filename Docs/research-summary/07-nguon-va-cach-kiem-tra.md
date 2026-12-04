@@ -132,7 +132,7 @@ Kỳ vọng:
 ```text
 1920x1080
 30 fps
-duration ≈ 397.0 s
+duration ≈ 396.1 s
 audio AAC
 ```
 
@@ -143,7 +143,7 @@ python - <<'PY'
 import srt
 from pathlib import Path
 cues = list(srt.parse(Path("Manim/subtitles/full.srt").read_text()))
-total = 397.033
+total = 396.133
 covered = sum((c.end - c.start).total_seconds() for c in cues)
 print("cues:", len(cues))
 print("coverage:", covered / total * 100)
@@ -153,7 +153,7 @@ PY
 Kỳ vọng:
 
 ```text
-cues: 96
+cues: 84
 coverage: > 99%
 ```
 

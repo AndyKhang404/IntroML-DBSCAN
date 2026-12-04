@@ -67,7 +67,7 @@ class LimitationsScene(DBSCANScene):
         self.play(FadeIn(results_title), run_time=0.6)
         self.play(FadeIn(table, shift=DOWN * 0.2), run_time=1.0)
         self.play(FadeIn(caveats), run_time=0.8)
-        self.wait(8.0)
+        self.wait(30.0)
         self.play(FadeOut(results_group), run_time=0.8)
 
         new_heading = title("Limitations and alternatives", 38)
@@ -77,7 +77,7 @@ class LimitationsScene(DBSCANScene):
         cloud = point_cloud(
             points,
             labels,
-            scale=3.0,
+            scale=3.35,
             center=np.array(LEFT * 3.45 + UP * 0.15),
             radius=0.028,
         )
@@ -109,8 +109,8 @@ class LimitationsScene(DBSCANScene):
         axes = Axes(
             x_range=[0, 1.05, 0.25],
             y_range=[0, y_max, y_max / 3.0],
-            x_length=4.2,
-            y_length=2.55,
+            x_length=4.7,
+            y_length=2.75,
             axis_config={"include_tip": False, "stroke_color": GREY, "stroke_width": 2},
             tips=False,
         ).move_to(RIGHT * 3.55 + UP * 0.20)
@@ -149,9 +149,9 @@ class LimitationsScene(DBSCANScene):
         )
         self.play(FadeIn(legend), run_time=0.7)
 
-        citation = source("Ester et al., KDD-96; Ng & Han, 2002; OPTICS, 1999")
+        citation = source("Ester et al., KDD-96; Ng & Han, 2002; OPTICS, 1999", right=True)
         self.play(FadeIn(citation), run_time=0.5)
-        self.wait(25.0)
+        self.wait(28.0)
 
         panels = VGroup(
             cloud,
@@ -181,5 +181,5 @@ class LimitationsScene(DBSCANScene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16)
         references.move_to(UP * 0.15)
         self.play(FadeIn(references, shift=UP * 0.2), run_time=1.0)
-        self.wait(10.0)
+        self.wait(8.0)
         self.finish("06", 60.0)
