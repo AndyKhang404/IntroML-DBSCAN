@@ -135,9 +135,11 @@ ExpandCluster(p, C, Eps, MinPts):
 
 ![Định nghĩa core, border, noise](images/scene02_definitions.png)
 
-- Điểm teal: core, hình tròn `Eps` chứa đủ `MinPts` điểm.
-- Điểm cam: border, không core nhưng nằm trong lân cận của core.
-- Điểm xám: noise, không thuộc cụm nào.
+- Ba khung zoom dùng cùng bán kính `ε`.
+- Điểm teal: core; panel core hiển thị 8 điểm tiêu biểu (DB1 thực tế có 146 điểm trong vòng).
+- Điểm cam: border; panel border có `|Nε| = 3 < MinPts = 4`, trong đó có một core point.
+- Điểm xám: noise; panel noise có `|Nε| = 1` (chỉ gồm chính p) và không có core gần.
+- Điểm trong vòng đậm, điểm ngoài vòng xám nhạt; chấm trắng là điểm p đang xét.
 
 ### Ba quan hệ density
 
