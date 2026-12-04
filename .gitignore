@@ -31,3 +31,6 @@ Report/*.pdf
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated submission package
+Submission/
