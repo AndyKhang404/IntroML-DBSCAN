@@ -1,0 +1,52 @@
+1
+00:00:00,100 --> 00:00:02,747
+Now connect these neighborhoods.
+
+2
+00:00:02,697 --> 00:00:09,802
+A point p is directly density-reachable from q if p lies in q's epsilon-neighborhood and q is a core point.
+
+3
+00:00:09,802 --> 00:00:16,578
+This relation is not symmetric: a core point can reach a border point, but the border point cannot reach back.
+
+4
+00:00:16,578 --> 00:00:20,592
+Density-reachability follows a chain of direct steps.
+
+5
+00:00:20,592 --> 00:00:26,342
+Here q reaches p, and p reaches r, so r is density-reachable from q.
+
+6
+00:00:26,342 --> 00:00:31,513
+A border point at the end of a chain is reachable, but it cannot extend the chain.
+
+7
+00:00:31,513 --> 00:00:36,565
+Finally, two points are density-connected if some point o can reach both of them.
+
+8
+00:00:36,565 --> 00:00:39,157
+This relation is symmetric.
+
+9
+00:00:39,157 --> 00:00:45,947
+Density-connectivity is what lets two border points belong to the same cluster even when neither can reach the other.
+
+10
+00:00:45,947 --> 00:00:50,302
+A cluster is a maximal set of density-connected points.
+
+11
+00:00:50,302 --> 00:00:58,842
+Maximality means that every point reachable from a member is already inside, and connectivity means every pair shares a common core source.
+
+12
+00:00:58,842 --> 00:01:01,631
+Noise is everything left outside.
+
+13
+00:01:01,631 --> 00:01:08,131
+The two lemmas in the paper show that expanding from any core point recovers exactly one whole cluster.
+

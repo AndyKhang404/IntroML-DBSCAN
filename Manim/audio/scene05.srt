@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:02,576
+How do we choose epsilon?
+
+2
+00:00:02,526 --> 00:00:06,460
+The paper uses the sorted k-dist graph.
+
+3
+00:00:06,460 --> 00:00:13,736
+For each point, compute the distance to its k-th nearest neighbor, then sort all distances in decreasing order.
+
+4
+00:00:13,736 --> 00:00:17,381
+Points with a large k-dist are isolated.
+
+5
+00:00:17,381 --> 00:00:21,197
+Points with a small k-dist sit in dense regions.
+
+6
+00:00:21,197 --> 00:00:23,776
+The curve usually has a knee.
+
+7
+00:00:23,776 --> 00:00:32,750
+Ester and colleagues propose choosing epsilon at that knee: everything to the left is a candidate for noise, and everything to the right is dense enough to cluster.
+
+8
+00:00:32,750 --> 00:00:39,868
+For the second synthetic database with k equal to four, the knee gives epsilon about zero point zero two five.
+
+9
+00:00:39,868 --> 00:00:43,013
+This is a heuristic, not a proof.
+
+10
+00:00:43,013 --> 00:00:48,394
+The knee can be ambiguous, and one global epsilon may not fit every cluster.
+

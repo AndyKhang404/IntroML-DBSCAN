@@ -68,3 +68,24 @@ The full validation guide lives in
   libraries above, and install `edge-tts` before the video session.
 - The report was compiled successfully with a standalone Typst 0.13 binary.
 
+
+## Produced Output (2026-12-03)
+
+- Burned-in final: `Manim/media/final.mp4` (1920x1080, 30 fps, ~5:57, AAC audio).
+- Soft-subtitle final: `Manim/media/final_soft.mp4` (same video with an English
+  `mov_text` subtitle track).
+- Subtitle source: `Manim/subtitles/full.srt` (71 cues, ≥99% runtime coverage).
+- Per-scene narration: `Manim/audio/scene01.mp3` … `scene06.mp3` with matching
+  `.srt` files.
+- Scene timings: `Manim/scenes/durations.json`; manifest scene status is
+  `assembled`.
+
+Rebuild timings and merged subtitles after rendering the six 1080p30 clips:
+
+```bash
+python Manim/scripts/assemble_video.py --from-video
+```
+
+The final render uses `-qh --fps 30` because the Manim system here is Python
+3.12 and the host Python 3.13 lacks the headers needed by `pycairo`; the
+rendered video still satisfies the 1920×1080 requirement.

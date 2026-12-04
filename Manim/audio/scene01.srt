@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:04,773
+Imagine a dataset with two interlocking arcs and a few stray points.
+
+2
+00:00:04,723 --> 00:00:09,592
+K-means and CLARANS must assign every point to one of k convex cells.
+
+3
+00:00:09,592 --> 00:00:15,381
+That straight boundary tears both arcs apart, and the outliers are forced into a cluster.
+
+4
+00:00:15,381 --> 00:00:20,118
+DBSCAN asks a different question: where is the data locally dense?
+
+5
+00:00:20,118 --> 00:00:26,539
+It grows clusters from dense neighborhoods, so it can follow curved shapes and leave sparse points as noise.
+
+6
+00:00:26,539 --> 00:00:33,460
+The two parameters are epsilon, the neighborhood radius, and MinPts, the minimum number of neighbors.
+
+7
+00:00:33,460 --> 00:00:38,921
+Ester and colleagues introduced this idea at KDD in 1996.
+
+8
+00:00:38,921 --> 00:00:43,355
+CLARANS is the randomized k-medoid baseline from Ng and Han.
+
+9
+00:00:43,355 --> 00:00:46,684
+Same points, very different assumptions.
+

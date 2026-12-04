@@ -1,0 +1,64 @@
+1
+00:00:00,100 --> 00:00:03,221
+The algorithm is a sequential scan.
+
+2
+00:00:03,171 --> 00:00:09,671
+For each unclassified point p, DBSCAN runs RegionQuery to collect every point within epsilon.
+
+3
+00:00:09,671 --> 00:00:15,157
+If the neighborhood has fewer than MinPts points, p is marked as noise for now.
+
+4
+00:00:15,157 --> 00:00:18,539
+If p is core, it starts a new cluster.
+
+5
+00:00:18,539 --> 00:00:21,736
+The seeds are all points in its neighborhood.
+
+6
+00:00:21,736 --> 00:00:25,776
+The algorithm colors them, then processes the queue.
+
+7
+00:00:25,776 --> 00:00:29,618
+For each queued point, it runs RegionQuery again.
+
+8
+00:00:29,618 --> 00:00:33,565
+A core point adds its unclassified neighbors to the queue.
+
+9
+00:00:33,565 --> 00:00:37,578
+A border point joins the cluster but is not expanded.
+
+10
+00:00:37,578 --> 00:00:42,381
+Previously marked noise can be relabeled when a core neighborhood reaches it.
+
+11
+00:00:42,381 --> 00:00:45,526
+The queue shrinks as the cluster grows.
+
+12
+00:00:45,526 --> 00:00:49,118
+When the queue is empty, the cluster is complete.
+
+13
+00:00:49,118 --> 00:00:54,921
+The scan then continues, and only unclassified core points can start another cluster.
+
+14
+00:00:54,921 --> 00:01:00,394
+With a spatial index such as a KD-tree, the average cost is about n log n.
+
+15
+00:01:00,394 --> 00:01:03,421
+The brute-force version is n squared.
+
+16
+00:01:03,421 --> 00:01:06,710
+Space is linear in the number of points.
+

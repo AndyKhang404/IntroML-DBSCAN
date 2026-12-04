@@ -1,0 +1,40 @@
+1
+00:00:00,100 --> 00:00:03,484
+DBSCAN has two important limitations.
+
+2
+00:00:03,434 --> 00:00:07,605
+First, one global epsilon must serve every cluster.
+
+3
+00:00:07,605 --> 00:00:15,052
+A dense cluster and a sparse cluster may need different radii, so a single value can merge one pair and fragment another.
+
+4
+00:00:15,052 --> 00:00:24,868
+Second, in high-dimensional spaces, pairwise distances concentrate: the nearest and farthest neighbors look increasingly similar, so epsilon loses contrast.
+
+5
+00:00:24,868 --> 00:00:30,526
+The paper's experiments are low-dimensional and spatial, where density is meaningful.
+
+6
+00:00:30,526 --> 00:00:37,026
+For varying density, OPTICS and HDBSCAN extend the idea by tracking reachability across scales.
+
+7
+00:00:37,026 --> 00:00:43,986
+In practice, tune epsilon and MinPts, inspect the k-dist graph, and use a spatial index.
+
+8
+00:00:43,986 --> 00:00:51,605
+DBSCAN remains a strong baseline because it makes few assumptions: no fixed k, arbitrary shapes, and explicit noise.
+
+9
+00:00:51,605 --> 00:00:54,276
+The references are on screen.
+
+10
+00:00:54,276 --> 00:00:56,460
+Thank you for watching.
+
