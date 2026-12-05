@@ -1,13 +1,31 @@
 = Project Plan and Team Contributions
 // Owner: M1
 
-#table(
-  columns: (auto, 1fr, 2fr, auto),
-  align: (left, left, left, center),
-  [*Member*], [*Role*], [*Assigned Tasks*], [*Completion (%)*],
-  [M1 (Lead) \ Phùng Bảo Khang (24127052)], [Lead & Report], [Repo scaffold, `uv`/CI setup, Typst template, §1.1.1, §1.1.3, integration], [TBD],
-  [M2 \ Nguyễn Minh Đức (24127345)], [Core Algorithms], [From-scratch DBSCAN (brute + KD-tree), k-dist helper, sklearn validation, §1.2.2], [TBD],
-  [M3 \ Nguyễn Phạm Tuấn Đạt (24127342)], [Paper Reproduction], [CLARANS baseline, synthetic DB1–3, runtime scaling, §1.2.1, §1.2.3], [TBD],
-  [M4 \ Nguyễn Hoàng Bảo Long (24127201)], [Bonus & Course Links], [Limitation experiments, sensitivity, modern dataset, course links, §1.2.4], [TBD],
-  [M5 \ Văn Phú Đức (24127346)], [Manim Video], [Storyboard, Manim scenes, AI voice, subtitles, upload, §1.1.2 core theory], [TBD],
-)
+#figure(
+  table(
+    columns: (auto, 1fr, 2.3fr, auto),
+    align: (left, left, left, center),
+    [*Member*], [*Role*], [*Assigned Tasks*], [*Completion (%)*],
+    [M1 (Lead) \ Phùng Bảo Khang (24127052)],
+    [Lead & Report],
+    [Repo scaffold, `uv`/CI/Typst setup, `compat.py`; Report §1.1, §1.2.1–§1.2.2, §1.2.4, §1.2.6, §1.3; OPTICS/HDBSCAN comparison & unit/CLI tests; Report §4–§5, `Report.pdf` build, integration & submission zip (`#1`–`#3`)],
+    [100%],
+    [M2 \ Nguyễn Minh Đức (24127345)],
+    [Core Algorithms],
+    [From-scratch `DBSCANScratch` (`brute` + `kdtree`), sorted $k$-dist helpers (`kdist.py`), unit & `sklearn.cluster.DBSCAN` equivalence tests, Report §2.2 (`#4`–`#7`)],
+    [100%],
+    [M3 \ Nguyễn Phạm Tuấn Đạt (24127342)],
+    [Paper Reproduction],
+    [`CLARANS` baseline, synthetic DB1–3 & 2D SEQUOIA substitute (`datasets.py`), metrics & plotting helpers, Experiments `01`–`03`, Report §2.1 & §2.3 (`#8`–`#14`)],
+    [100%],
+    [M4 \ Nguyễn Hoàng Bảo Long (24127201)],
+    [Bonus & Course Links],
+    [Experiment `04_limitations.py` (varying density, high-dim concentration, `Eps`/`MinPts` sensitivity, Palmer Penguins), Report §1.2.7 course links & §3 bonus section (`#15`–`#17`)],
+    [100%],
+    [M5 \ Văn Phú Đức (24127346)],
+    [Manim Video],
+    [Report §1.2.3–§1.2.5 (formal definitions, lemmas, complexity, CLARANS comparison); Manim scenes (`Manim/scenes/`), English AI voiceover + subtitles + render, video upload & `url.txt` (`#18`–`#21`)],
+    [100%],
+  ),
+  caption: [Team role assignments, deliverables, and completion percentages.],
+) <tbl:team>

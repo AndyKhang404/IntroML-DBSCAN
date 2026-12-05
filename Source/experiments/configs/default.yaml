@@ -21,10 +21,33 @@ kdist:
 
 runtime:
   sample_sizes: [1252, 2503, 3910, 5213, 6256]
+  asymptotic_sizes: [1252, 2503, 3910, 5213, 6256, 12500, 25000]
   warmup_runs: 1
   repeats: 3
   min_pts: 4
   eps: 0.04
   clarans_clusters: 8
-  clarans_num_local: 1
-  clarans_max_neighbor: 40
+  clarans_num_local: 2
+  clarans_max_neighbor: 250
+
+limitations:
+  varying_density:
+    eps_values: [0.055, 0.13, 0.24]
+    min_pts: 8
+  high_dimensional:
+    dimensions: [2, 8, 32, 128, 512]
+    min_pts: 8
+    radius_quantile: 0.9
+  sensitivity:
+    eps_values: [0.035, 0.055, 0.08, 0.1, 0.13, 0.18, 0.24, 0.34]
+    min_pts_values: [4, 8, 12, 16]
+  backup_2d:
+    eps: 0.28
+    min_pts: 7
+    source: https://github.com/allisonhorst/palmerpenguins/blob/v0.1.0/inst/extdata/penguins.csv
+    doi: 10.5281/zenodo.3960218
+    license: CC0-1.0
+  varying_density_improvement:
+    min_cluster_size: 15
+    optics_min_samples: 8
+    optics_xi: 0.05

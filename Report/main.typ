@@ -18,6 +18,13 @@
 #set heading(numbering: "1.1")
 #set par(justify: true, leading: 0.65em)
 
+// Visual distinction for external links, cross-references/citations, and monospace code
+#show link: set text(fill: rgb("#1d4ed8"))
+#show ref: set text(fill: rgb("#0f766e"))
+#show raw.where(block: false): set text(fill: rgb("#9a3412"))
+#show table.cell: set align(horizon)
+#show table: set block(breakable: false)
+
 // Title Block
 #align(center)[
   #text(size: 11pt, weight: "semibold")[
@@ -45,6 +52,10 @@
 
 #v(1em)
 #outline(indent: auto)
+#v(0.8em)
+#outline(title: [Tables], target: figure.where(kind: table))
+#v(0.8em)
+#outline(title: [Figures], target: figure.where(kind: image))
 #pagebreak()
 
 #include "sections/01_theory.typ"
