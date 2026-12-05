@@ -1,68 +1,101 @@
 1
-00:00:00,100 --> 00:00:03,221
-The algorithm is a sequential scan.
+00:00:00,000 --> 00:00:04,424
+Those two lemmas turn directly into a wonderfully
+simple algorithm.
 
 2
-00:00:03,171 --> 00:00:09,671
-For each unclassified point p, DBSCAN runs RegionQuery to collect every point within epsilon.
+00:00:04,424 --> 00:00:08,783
+DBSCAN scans through the dataset one unclassified
+point at a time,
 
 3
-00:00:09,671 --> 00:00:15,157
-If the neighborhood has fewer than MinPts points, p is marked as noise for now.
+00:00:08,783 --> 00:00:13,141
+running a RegionQuery to find every point within
+distance epsilon.
 
 4
-00:00:15,157 --> 00:00:18,539
-If p is core, it starts a new cluster.
+00:00:13,421 --> 00:00:19,916
+Suppose the first point we inspect is isolated.
+Its neighborhood has fewer than MinPts points,
 
 5
-00:00:18,539 --> 00:00:21,736
-The seeds are all points in its neighborhood.
+00:00:19,916 --> 00:00:23,648
+so DBSCAN tentatively labels it as noise and moves
+on.
 
 6
-00:00:21,736 --> 00:00:25,776
-The algorithm colors them, then processes the queue.
+00:00:23,928 --> 00:00:28,108
+Next, we hit a core point. Immediately, it sparks
+a brand-new cluster.
 
 7
-00:00:25,776 --> 00:00:29,618
-For each queued point, it runs RegionQuery again.
+00:00:28,108 --> 00:00:33,483
+Every point in its epsilon-neighborhood is
+assigned to this cluster and placed into a live
 
 8
-00:00:29,618 --> 00:00:33,565
-A core point adds its unclassified neighbors to the queue.
+00:00:33,483 --> 00:00:34,140
+seed queue.
 
 9
-00:00:33,565 --> 00:00:37,578
-A border point joins the cluster but is not expanded.
+00:00:34,420 --> 00:00:40,233
+Now DBSCAN drains the queue one seed at a time.
+Whenever a popped seed is itself a core point,
 
 10
-00:00:37,578 --> 00:00:42,381
-Previously marked noise can be relabeled when a core neighborhood reaches it.
+00:00:40,233 --> 00:00:44,439
+its newly discovered neighbors join the cluster
+and enter the queue.
 
 11
-00:00:42,381 --> 00:00:45,526
-The queue shrinks as the cluster grows.
+00:00:44,439 --> 00:00:48,953
+Even a point previously marked as noise can be
+rescued as a border point.
 
 12
-00:00:45,526 --> 00:00:49,118
-When the queue is empty, the cluster is complete.
+00:00:49,233 --> 00:00:54,618
+When a popped seed turns out to be a border point,
+its neighborhood is too small to expand further,
 
 13
-00:00:49,118 --> 00:00:54,921
-The scan then continues, and only unclassified core points can start another cluster.
+00:00:54,618 --> 00:00:57,011
+so the wave naturally stops at the boundary.
 
 14
-00:00:54,921 --> 00:01:00,131
-The paper uses an R*-tree; our reproduction uses a KD-tree.
+00:00:57,291 --> 00:01:00,374
+Once the queue empties, Cluster 1 is complete.
 
 15
-00:01:00,131 --> 00:01:04,526
-With a spatial index, the average cost is about n log n.
+00:01:00,374 --> 00:01:06,138
+The scan continues until it meets another
+unclassified core point, igniting Cluster 2,
 
 16
-00:01:04,526 --> 00:01:07,552
-The brute-force version is n squared.
+00:01:06,138 --> 00:01:09,154
+while true outliers remain labelled as noise.
 
 17
-00:01:07,552 --> 00:01:10,842
-Space is linear in the number of points.
+00:01:09,434 --> 00:01:14,161
+How fast is this? Because each point triggers at
+most one RegionQuery,
+
+18
+00:01:14,161 --> 00:01:18,550
+a naive brute-force scan checks all pairs in O of
+n squared time.
+
+19
+00:01:18,550 --> 00:01:22,129
+But with a spatial index—an R-star tree in the
+paper,
+
+20
+00:01:22,129 --> 00:01:28,072
+or a KD-tree in our implementation—each query
+prunes distant regions in O of log n time,
+
+21
+00:01:28,072 --> 00:01:33,136
+bringing total runtime down to O of n log n on
+average, with linear memory.
 

@@ -91,9 +91,7 @@ def cue_groups(text: str, width: int = 56) -> list[str]:
     result: list[str] = []
     for group in merged:
         lines = split_words(group, width)
-        result.extend(
-            "\n".join(lines[index : index + 2]) for index in range(0, len(lines), 2)
-        )
+        result.extend("\n".join(lines[index : index + 2]) for index in range(0, len(lines), 2))
     return result
 
 
@@ -110,12 +108,7 @@ def main() -> None:
     if args.from_video:
         durations = {}
         for scene in manifest["scenes"]:
-            video = (
-                VIDEO_DIR
-                / Path(scene["file"]).stem
-                / "1080p30"
-                / f"{scene['class']}.mp4"
-            )
+            video = VIDEO_DIR / Path(scene["file"]).stem / "1080p30" / f"{scene['class']}.mp4"
             durations[scene["id"]] = media_duration(video)
     else:
         durations = {
@@ -173,13 +166,10 @@ def main() -> None:
         offset += durations[scene_id]
 
     SUBTITLE_DIR.mkdir(parents=True, exist_ok=True)
-    (SUBTITLE_DIR / "full.srt").write_text(
-        srt.compose(merged, reindex=True), encoding="utf-8"
-    )
+    (SUBTITLE_DIR / "full.srt").write_text(srt.compose(merged, reindex=True), encoding="utf-8")
     print(f"total video duration: {total:.3f}s ({total / 60.0:.2f} min)")
     print(f"wrote {SCENES_DIR / 'durations.json'}")
     print(f"wrote {SUBTITLE_DIR / 'full.srt'} ({len(merged)} cues)")
-
 
 
 if __name__ == "__main__":

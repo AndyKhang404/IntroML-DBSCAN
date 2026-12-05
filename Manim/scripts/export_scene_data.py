@@ -43,9 +43,9 @@ def write_points(name: str, points: np.ndarray, labels: np.ndarray) -> None:
 def export_db(name: str) -> None:
     settings = DB_SETTINGS[name]
     points, _truth = make_synthetic_db(name, settings["n_samples"], SEED)
-    labels = DBSCANScratch(
-        eps=settings["eps"], min_pts=MIN_PTS, algorithm="kdtree"
-    ).fit_predict(points)
+    labels = DBSCANScratch(eps=settings["eps"], min_pts=MIN_PTS, algorithm="kdtree").fit_predict(
+        points
+    )
     write_points(name, points, labels)
     clusters = sorted(int(label) for label in np.unique(labels) if label >= 0)
     noise = int(np.count_nonzero(labels == -1))
@@ -56,13 +56,9 @@ def export_algorithm_points() -> None:
     rng = np.random.default_rng(SEED)
     cluster_a = rng.normal([0.30, 0.42], [0.055, 0.05], (14, 2))
     cluster_b = rng.normal([0.68, 0.60], [0.06, 0.055], (12, 2))
-    noise = np.array(
-        [[0.50, 0.84], [0.84, 0.28], [0.16, 0.72], [0.90, 0.88], [0.46, 0.14]]
-    )
+    noise = np.array([[0.50, 0.84], [0.84, 0.28], [0.16, 0.72], [0.90, 0.88], [0.46, 0.14]])
     points = np.vstack((cluster_a, cluster_b, noise))
-    labels = DBSCANScratch(eps=0.17, min_pts=MIN_PTS, algorithm="brute").fit_predict(
-        points
-    )
+    labels = DBSCANScratch(eps=0.17, min_pts=MIN_PTS, algorithm="brute").fit_predict(points)
     write_points("algorithm_points", points, labels)
     print(
         "algorithm_points: "

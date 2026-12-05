@@ -1,52 +1,111 @@
 1
-00:00:00,100 --> 00:00:02,747
-Now connect these neighborhoods.
+00:00:00,000 --> 00:00:03,634
+Local neighborhoods tell us which points are
+dense. Next,
 
 2
-00:00:02,697 --> 00:00:09,802
-A point p is directly density-reachable from q if p lies in q's epsilon-neighborhood and q is a core point.
+00:00:03,634 --> 00:00:08,225
+we need a way to stitch those neighborhoods
+together into full clusters.
 
 3
-00:00:09,802 --> 00:00:16,578
-This relation is not symmetric: a core point can reach a border point, but the border point cannot reach back.
+00:00:08,225 --> 00:00:14,347
+We say a point p is directly density-reachable
+from q if p lies inside q's epsilon-neighborhood,
 
 4
-00:00:16,578 --> 00:00:20,592
-Density-reachability follows a chain of direct steps.
+00:00:14,347 --> 00:00:15,750
+and q is a core point.
 
 5
-00:00:20,592 --> 00:00:26,342
-Here q reaches p, and p reaches r, so r is density-reachable from q.
+00:00:16,030 --> 00:00:19,974
+Notice something subtle here: this relation is not
+symmetric.
 
 6
-00:00:26,342 --> 00:00:31,513
-A border point at the end of a chain is reachable, but it cannot extend the chain.
+00:00:19,974 --> 00:00:24,759
+A core point q can reach a border point p, because
+q has enough neighbors.
 
 7
-00:00:31,513 --> 00:00:36,565
-Finally, two points are density-connected if some point o can reach both of them.
+00:00:24,759 --> 00:00:30,061
+But from p's point of view, its circle is too
+sparse, so p cannot reach back to q.
 
 8
-00:00:36,565 --> 00:00:39,157
-This relation is symmetric.
+00:00:30,341 --> 00:00:32,117
+Now string these steps together.
 
 9
-00:00:39,157 --> 00:00:45,078
-Density-connectivity lets two border points share a cluster even when neither reaches the other.
+00:00:32,117 --> 00:00:36,779
+If we can hop from point to point through a chain
+of direct density-reachable steps,
 
 10
-00:00:45,078 --> 00:00:49,434
-A cluster is a maximal set of density-connected points.
+00:00:36,779 --> 00:00:39,943
+then the final point is density-reachable from the
+start.
 
 11
-00:00:49,434 --> 00:00:57,973
-Maximality means that every point reachable from a member is already inside, and connectivity means every pair shares a common core source.
+00:00:39,943 --> 00:00:43,051
+Every stepping stone along the way must be a core
+point,
 
 12
-00:00:57,973 --> 00:01:00,763
-Noise is everything left outside.
+00:00:43,051 --> 00:00:45,715
+while the very last point may be a border point.
 
 13
-00:01:00,763 --> 00:01:07,263
-The two lemmas in the paper show that expanding from any core point recovers exactly one whole cluster.
+00:00:45,995 --> 00:00:47,606
+This still leaves a question:
+
+14
+00:00:47,606 --> 00:00:52,273
+how do two border points on opposite edges of the
+same cluster relate to each other?
+
+15
+00:00:52,273 --> 00:00:54,329
+Neither can reach the other. Instead,
+
+16
+00:00:54,329 --> 00:00:59,830
+we call them density-connected if some core point
+o can reach both of them. That restores symmetry.
+
+17
+00:01:00,110 --> 00:01:03,784
+With that, Ester and colleagues define a cluster
+cleanly:
+
+18
+00:01:03,784 --> 00:01:09,393
+it is a non-empty set that is both maximal—every
+point reachable from inside is already
+
+19
+00:01:09,393 --> 00:01:14,034
+included—and density-connected—every pair shares a
+common core ancestor.
+
+20
+00:01:14,034 --> 00:01:15,774
+Anything left out is noise.
+
+21
+00:01:16,054 --> 00:01:18,601
+And this leads to the paper's two key lemmas.
+
+22
+00:01:18,601 --> 00:01:23,863
+Starting from any core point in a cluster and
+collecting everything density-reachable from it
+
+23
+00:01:23,863 --> 00:01:25,674
+recovers the exact same cluster,
+
+24
+00:01:25,674 --> 00:01:28,164
+no matter which core point you picked first.
 
