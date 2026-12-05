@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:05,139
+Everything in DBSCAN rests on just two parameters:
+a radius called epsilon,
+
+2
+00:00:05,139 --> 00:00:07,743
+and a density threshold called MinPts.
+
+3
+00:00:08,023 --> 00:00:09,978
+Pick any point p in our dataset.
+
+4
+00:00:09,978 --> 00:00:15,843
+Its epsilon-neighborhood is simply the set of all
+points whose distance to p is at most epsilon.
+
+5
+00:00:16,123 --> 00:00:22,196
+One small detail from the 1996 paper: p itself is
+always included in its own neighborhood,
+
+6
+00:00:22,196 --> 00:00:24,828
+because its distance to itself is zero.
+
+7
+00:00:25,108 --> 00:00:30,498
+Now let's count the points inside this circle.
+When the count reaches at least MinPts—here,
+
+8
+00:00:30,498 --> 00:00:35,769
+four or more—we call p a core point. Core points
+live in the dense interior of a cluster.
+
+9
+00:00:36,049 --> 00:00:39,376
+What if we slide the same epsilon-circle over to
+the edge?
+
+10
+00:00:39,376 --> 00:00:44,310
+This point has fewer than four points inside its
+circle, so it cannot be a core point.
+
+11
+00:00:44,310 --> 00:00:49,645
+Yet it still lies within epsilon of a core point,
+so it joins that cluster as a border point.
+
+12
+00:00:49,925 --> 00:00:56,010
+Finally, move to an isolated point out in sparse
+space. Its neighborhood has too few points,
+
+13
+00:00:56,010 --> 00:01:00,110
+and no core point can reach it. DBSCAN classifies
+it as noise.
+
+14
+00:01:00,390 --> 00:01:05,599
+Core, border, and noise. With no global loss
+function and no fixed number of clusters,
+
+15
+00:01:05,599 --> 00:01:09,536
+this single local test is the entire foundation of
+the algorithm.
+

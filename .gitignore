@@ -1,5 +1,6 @@
 # Python / uv
 .venv/
+.venv-*/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -9,10 +10,11 @@ __pycache__/
 dist/
 build/
 
-# Manim outputs & media (large binaries; commit scripts/assets, not rendered frames)
+# Manim rendered media (keep source, scene data, narration, and subtitles)
 Manim/media/
 Manim/**/*.mp4
 Manim/**/*.mov
+Manim/**/*.wav
 Manim/**/*.partial_movie_files/
 
 # Typst / LaTeX build artifacts
@@ -20,8 +22,15 @@ Report/*.pdf
 *.aux
 *.log
 
+# Local agent / Spec Kit state
+.opencode/
+.specify/
+
 # OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated submission package
+Submission/
