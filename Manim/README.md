@@ -1,6 +1,6 @@
 # Manim — Visualization Video
 
-Manim animations for the 5–10 minute explanatory video on **DBSCAN** (Ester et al., KDD-96).
+3Blue1Brown-inspired Manim animations for the 5–10 minute explanatory video on **DBSCAN** (Ester et al., KDD-96).
 
 ## System Prerequisites
 
@@ -15,77 +15,39 @@ Install system dependencies before syncing `dbscan-manim`:
 From the repository root:
 
 ```bash
-uv sync --package dbscan-manim
+uv sync --all-packages --group dev
 ```
 
-## Rendering
+## Full Beat-Synchronized Build Pipeline
 
-Low-quality preview:
+1. **Generate beat-synchronized neural voiceover & subtitles** (`en-US-AndrewMultilingualNeural`, rate `+7%`, with pronunciation normalization for `DBSCAN`, `HDBSCAN`, `k-dist`, `4-dist`, `k-th`, and `MinPts`):
 
 ```bash
-uv run --package dbscan-manim manim -pql Manim/scenes/intro.py IntroScene
+uv run --no-sync python Manim/scripts/generate_voiceover.py
 ```
 
-Final 1080p60 render:
+2. **Render all 6 scenes at 1080p30, synthesize original copyright-free ambient BGM, and assemble final deliverables**:
 
 ```bash
-uv run --package dbscan-manim manim -pqh Manim/scenes/intro.py IntroScene
+uv run --no-sync python Manim/scripts/render_all.py --quality h --workers 1
 ```
 
-## Narration, Subtitles, and Assembly
-
-Generate one narration clip and subtitle file per scene:
+For a fast 480p15 preview of all scenes:
 
 ```bash
-edge-tts --voice en-US-GuyNeural \
-  --text "$(cat Manim/audio/scene02.txt)" \
-  --write-media Manim/audio/scene02.mp3 \
-  --write-subtitles Manim/audio/scene02.srt
+uv run --no-sync python Manim/scripts/render_all.py --quality l --workers 1
 ```
 
-Merge the per-scene clips and captions with `ffmpeg` after recording the real
-scene durations in `Manim/scenes/manifest.json`:
+To preview a single scene directly:
 
 ```bash
-ffmpeg -f concat -safe 0 -i Manim/media/concat_video.txt -c copy Manim/media/video.mp4
-ffmpeg -f concat -safe 0 -i Manim/media/concat_audio.txt -c:a libmp3lame Manim/media/audio.mp3
-ffmpeg -i Manim/media/video.mp4 -i Manim/media/audio.mp3 \
-  -map 0:v -map 1:a -c:v copy -c:a aac -shortest Manim/media/narrated.mp4
-ffmpeg -i Manim/media/narrated.mp4 -vf "subtitles=Manim/subtitles/full.srt" \
-  -c:a copy Manim/media/final_burn.mp4
+uv run --no-sync python -m manim -pql --media_dir Manim/media Manim/scenes/intro.py IntroScene
 ```
 
-The full validation guide lives in
-`specs/001-m5-report-video-plan/quickstart.md`.
+## Produced Output (2026-12-06)
 
-## Verified Toolchain (2026-12-01)
-
-- `uv` 0.13.10 and a Python 3.13 virtual environment (`.venv`) with the
-  `dbscan-repro` dev group; `ruff` and `pytest` run through `uv run --no-sync poe`.
-- `ffmpeg` is available.
-- `typst`, `manim`, and `edge-tts` were not on `PATH` on the authoring machine.
-  Install the Typst CLI, sync the Manim package after installing the system
-  libraries above, and install `edge-tts` before the video session.
-- The report was compiled successfully with a standalone Typst 0.13 binary.
-
-
-## Produced Output (2026-12-03)
-
-- Burned-in final: `Manim/media/final.mp4` (1920x1080, 30 fps, ~6:36, AAC audio).
-- Soft-subtitle final: `Manim/media/final_soft.mp4` (same video with an English
-  `mov_text` subtitle track).
-- Subtitle source: `Manim/subtitles/full.srt` (84 cues, ≥99% runtime coverage).
-- Per-scene narration: `Manim/audio/scene01.mp3` … `scene06.mp3` with matching
-  `.srt` files.
-- Scene timings: `Manim/scenes/durations.json`; manifest scene status is
-  `assembled`.
-
-Rebuild timings and merged subtitles after rendering the six 1080p30 clips:
-
-```bash
-python Manim/scripts/assemble_video.py --from-video
-```
-
-The final render uses `-qh --fps 30` because the Manim system here is Python
-3.12 and the host Python 3.13 lacks the headers needed by `pycairo`; the
-rendered video still satisfies the 1920×1080 requirement.
+- **Burned-in final**: `Manim/media/final.mp4` (`1920×1080`, 30 fps, `8:22` / `502.26s`, H.264 + AAC 48 kHz, bottom-safe dark-pill subtitles + copyright-free procedural ambient BGM).
+- **Soft-subtitle final**: `Manim/media/final_soft.mp4` (same 1080p30 video + audio with an English `mov_text` subtitle track).
+- **Subtitle source**: `Manim/subtitles/full.srt` (116 cues across 39 beat-synchronized segments).
+- **Per-scene narration**: `Manim/audio/scene01.mp3` … `scene06.mp3` with matching `.srt`/`.txt` files and `Manim/audio/beats.json`.
+- **Scene timings & manifest**: `Manim/scenes/durations.json` and `Manim/scenes/manifest.json` (`status: "assembled"`).
