@@ -82,10 +82,13 @@ Manim/scenes/algorithm.py
 Manim/scenes/kdist.py
 Manim/scenes/limitations.py
 Manim/scripts/export_scene_data.py
-Manim/scripts/assemble_video.py
+Manim/scripts/generate_voiceover.py
+Manim/scripts/generate_bgm.py
+Manim/scripts/render_all.py
 Manim/assets/scene_data/*.csv
 Manim/audio/scene01.mp3 … scene06.mp3
 Manim/audio/scene01.srt … scene06.srt
+Manim/audio/beats.json
 Manim/subtitles/full.srt
 Manim/script.md
 Manim/README.md
@@ -132,7 +135,7 @@ Kỳ vọng:
 ```text
 1920x1080
 30 fps
-duration ≈ 396.1 s
+duration ≈ 502.3 s
 audio AAC
 ```
 
@@ -143,7 +146,7 @@ python - <<'PY'
 import srt
 from pathlib import Path
 cues = list(srt.parse(Path("Manim/subtitles/full.srt").read_text()))
-total = 396.133
+total = 502.265
 covered = sum((c.end - c.start).total_seconds() for c in cues)
 print("cues:", len(cues))
 print("coverage:", covered / total * 100)
@@ -153,8 +156,8 @@ PY
 Kỳ vọng:
 
 ```text
-cues: 84
-coverage: > 99%
+cues: 115
+coverage: ~97.4% (gap lớn nhất ~0.7 s)
 ```
 
 ### 4.5. Compile report

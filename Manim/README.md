@@ -48,6 +48,6 @@ uv run --no-sync python -m manim -pql --media_dir Manim/media Manim/scenes/intro
 
 - **Burned-in final**: `Manim/media/final.mp4` (`1920×1080`, 30 fps, `8:22` / `502.26s`, H.264 + AAC 48 kHz, bottom-safe dark-pill subtitles + copyright-free procedural ambient BGM).
 - **Soft-subtitle final**: `Manim/media/final_soft.mp4` (same 1080p30 video + audio with an English `mov_text` subtitle track).
-- **Subtitle source**: `Manim/subtitles/full.srt` (116 cues across 39 beat-synchronized segments).
+- **Subtitle source**: `Manim/subtitles/full.srt` (115 cues across 39 beat-synchronized segments).
 - **Per-scene narration**: `Manim/audio/scene01.mp3` … `scene06.mp3` with matching `.srt`/`.txt` files and `Manim/audio/beats.json`.
 - **Scene timings & manifest**: `Manim/scenes/durations.json` and `Manim/scenes/manifest.json` (`status: "assembled"`).

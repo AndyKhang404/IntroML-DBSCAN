@@ -17,27 +17,30 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 |---|---|
 | File burn-in | `Manim/media/final.mp4` |
 | File subtitle track | `Manim/media/final_soft.mp4` |
-| Thời lượng | **6:36** (396.1 giây) |
+| Thời lượng | **8:22** (502.27 giây) |
 | Độ phân giải | 1920×1080 |
 | Tỉ lệ | 16:9 |
 | FPS | 30 |
 | Video codec | H.264 / yuv420p |
-| Audio | AAC, 44.1 kHz, stereo |
-| Narration | `edge-tts`, voice `en-US-GuyNeural` |
+| Audio | AAC, 48 kHz, stereo (narration + ambient BGM) |
+| Narration | `edge-tts`, voice `en-US-AndrewMultilingualNeural`, rate `+7%` |
 | Phụ đề | Burn-in + `Manim/subtitles/full.srt` |
-| Số cue phụ đề | 84 |
-| Coverage | 99.33% runtime |
+| Số cue phụ đề | 115 |
+| Coverage | 97.4% runtime (gap lớn nhất ~0.7 s) |
+
+> Bản public hiện tại https://youtu.be/hRRClo_x6BM vẫn là bản cũ 6:36; cần
+> upload lại bản 8:22.
 
 ## 3. Storyboard 6 scene
 
 | Scene | Thời gian | Nội dung | File |
 |---|---|---|---|
-| 01 | 0:00–0:47 | Vì sao k-means/CLARANS sai với hình cong và noise | `Manim/scenes/intro.py` |
-| 02 | 0:47–1:54 | Epsilon-neighborhood, core / border / noise | `Manim/scenes/definitions.py` |
-| 03 | 1:54–3:02 | Direct reachability, density-reachability, density-connectivity | `Manim/scenes/reachability.py` |
-| 04 | 3:02–4:13 | RegionQuery, queue, ExpandCluster | `Manim/scenes/algorithm.py` |
-| 05 | 4:13–5:16 | Sorted 4-dist, knee, chọn Eps ≈ 0.025 | `Manim/scenes/kdist.py` |
-| 06 | 5:16–6:36 | Reproduction results, varying density, high-dimensional, OPTICS/HDBSCAN, references | `Manim/scenes/limitations.py` |
+| 01 | 0:00–1:11 | Vì sao k-means/CLARANS sai với hình cong và noise | `Manim/scenes/intro.py` |
+| 02 | 1:11–2:22 | Epsilon-neighborhood, core / border / noise | `Manim/scenes/definitions.py` |
+| 03 | 2:22–3:50 | Direct reachability, density-reachability, density-connectivity | `Manim/scenes/reachability.py` |
+| 04 | 3:50–5:24 | RegionQuery, queue, ExpandCluster | `Manim/scenes/algorithm.py` |
+| 05 | 5:24–6:42 | Sorted 4-dist, knee, chọn Eps ≈ 0.025 | `Manim/scenes/kdist.py` |
+| 06 | 6:42–8:22 | Reproduction results, varying density, high-dimensional, OPTICS/HDBSCAN, references | `Manim/scenes/limitations.py` |
 
 ![Tổng quan 6 scene](images/00_scene_overview.png)
 
@@ -143,19 +146,13 @@ Manim/subtitles/full.srt
 ## 5. Cách video được dựng
 
 1. `Manim/scripts/export_scene_data.py` xuất CSV seed 42 từ `Source`.
-2. Sáu scene đọc CSV và render bằng Manim.
-3. `edge-tts` sinh MP3 + SRT cho từng scene.
-4. `Manim/scripts/assemble_video.py`:
-   - đo thời lượng audio/video,
-   - ghi `Manim/scenes/durations.json`,
-   - merge SRT với offset tích lũy,
-   - cập nhật `actual_seconds` trong manifest.
-5. `ffmpeg`:
-   - pad audio từng scene,
-   - concat video/audio,
-   - mux,
-   - burn phụ đề,
-   - tạo bản soft-subtitle.
+2. `Manim/scripts/generate_voiceover.py` sinh narration beat-synchronized
+   (`en-US-AndrewMultilingualNeural`, rate `+7%`) kèm MP3 + SRT + `beats.json`.
+3. `Manim/scripts/render_all.py` render 6 scene 1080p30, ghép audio từng scene,
+   sinh BGM bằng `generate_bgm.py`, rebuild `Manim/subtitles/full.srt` từ
+   duration thực, rồi xuất `final.mp4` và `final_soft.mp4`.
+4. `render_all.py` cập nhật `Manim/scenes/durations.json` và `actual_seconds`
+   trong `manifest.json`.
 
 ## 6. Cấu trúc code Manim
 
@@ -171,55 +168,33 @@ Manim/subtitles/full.srt
 | `Manim/scenes/kdist.py` | Scene 05 |
 | `Manim/scenes/limitations.py` | Scene 06 |
 | `Manim/scripts/export_scene_data.py` | Xuất CSV |
-| `Manim/scripts/assemble_video.py` | Timing + merge subtitle |
+| `Manim/scripts/generate_voiceover.py` | Narration + SRT + beats |
+| `Manim/scripts/generate_bgm.py` | Nhạc nền ambient |
+| `Manim/scripts/render_all.py` | Render + mux + subtitle + BGM + final |
+| `Manim/scripts/assemble_video.py` | Helper timing/SRT cũ |
 | `Manim/assets/scene_data/*.csv` | Data cho scene |
-| `Manim/audio/` | MP3/SRT/text |
+| `Manim/audio/` | MP3/SRT/text + `beats.json` |
 | `Manim/subtitles/full.srt` | Phụ đề cuối |
 | `Manim/media/final.mp4` | Video burn-in |
 | `Manim/media/final_soft.mp4` | Video subtitle track |
 
 ## 7. Lệnh render/kiểm tra
 
-Render một scene ở chất lượng thấp:
+Pipeline chính (chạy từ repo root):
 
 ```bash
-manim -ql Manim/scenes/definitions.py DefinitionsScene
+# 1) Sinh narration + SRT + beats.json
+uv run --no-sync python Manim/scripts/generate_voiceover.py
+
+# 2) Render 6 scene 1080p30, sinh BGM, ghép phụ đề, xuất final
+uv run --no-sync python Manim/scripts/render_all.py --quality h --workers 1
 ```
 
-Render final 1080p30:
+Preview nhanh một scene:
 
 ```bash
-manim -qh --fps 30 Manim/scenes/definitions.py DefinitionsScene
-```
-
-Render cả 6 scene:
-
-```bash
-for spec in \
-  "intro.py IntroScene" \
-  "definitions.py DefinitionsScene" \
-  "reachability.py ReachabilityScene" \
-  "algorithm.py AlgorithmScene" \
-  "kdist.py KDistScene" \
-  "limitations.py LimitationsScene"; do
-  set -- $spec
-  manim -qh --fps 30 "Manim/scenes/$1" "$2"
-done
-```
-
-Sinh TTS:
-
-```bash
-edge-tts --voice en-US-GuyNeural --rate=-5% \
-  --text "$(cat Manim/audio/scene02.txt)" \
-  --write-media Manim/audio/scene02.mp3 \
-  --write-subtitles Manim/audio/scene02.srt
-```
-
-Tính timing và merge subtitle:
-
-```bash
-python Manim/scripts/assemble_video.py --from-video
+uv run --no-sync python -m manim -pql --media_dir Manim/media \
+  Manim/scenes/definitions.py DefinitionsScene
 ```
 
 Kiểm tra video:
@@ -234,7 +209,7 @@ mpv Manim/media/final.mp4
 
 ## 8. Đối chiếu yêu cầu môn học
 
-- [x] 5–10 phút → 6:36.
+- [x] 5–10 phút → 8:22 (502.27 s).
 - [x] Manim, hình ảnh tự dựng.
 - [x] Không dùng ảnh từ paper.
 - [x] Citation trên màn hình.
@@ -242,8 +217,9 @@ mpv Manim/media/final.mp4
 - [x] AI voice rõ ràng.
 - [x] Phụ đề xuyên suốt.
 - [x] Tối thiểu 1080p, 16:9.
-- [x] Upload public + hashtag.
-- [x] Cập nhật `url.txt` và Video URL trong report (`https://youtu.be/hRRClo_x6BM`).
+- [x] Có nhạc nền ambient không bản quyền.
+- [ ] Upload public bản 8:22 + hashtag (URL hiện tại vẫn là bản 6:36).
+- [ ] Cập nhật `url.txt` và Video URL trong report sau khi upload lại.
 
 Chi tiết checklist: xem `Docs/video-qa-checklist.md`.
 
@@ -253,4 +229,5 @@ Chi tiết checklist: xem `Docs/video-qa-checklist.md`.
 - Manim chạy trong môi trường Python 3.12 riêng vì Python 3.13 trên host thiếu header để build `pycairo`.
 - `Manim/media/` bị gitignore; video final nằm local, không commit.
 - Bản `final_soft.mp4` có subtitle track; bản `final.mp4` đã burn phụ đề.
-- Nhạc nền là optional; bản hiện tại không có nhạc nền.
+- Nhạc nền ambient được sinh tự động bởi `Manim/scripts/generate_bgm.py`, không bản quyền.
+- Phụ đề bám beat nên coverage ~97.4% (có khoảng lặng ngắn giữa câu), không phải thiếu phụ đề.

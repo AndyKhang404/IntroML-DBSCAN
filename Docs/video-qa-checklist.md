@@ -1,54 +1,65 @@
 # Video QA Checklist — DBSCAN (CSC14005)
 
-Tài liệu này liệt kê những gì đang có trong đồ án và dùng để đối chiếu video với yêu cầu của môn học. Cập nhật lần cuối: **2026-12-04**.
+Tài liệu này liệt kê những gì đang có trong đồ án và dùng để đối chiếu video với yêu cầu của môn học. Cập nhật lần cuối: **2026-12-06**.
+
+> **Cảnh báo:** URL public hiện tại (`https://youtu.be/hRRClo_x6BM`) vẫn là bản
+> cũ **6:36** (396 s). Repo đã chuyển sang pipeline mới cho ra bản **8:22**
+> (502.27 s), nên phải **upload lại bản mới** rồi cập nhật `url.txt` và
+> `Report/main.typ` trước khi nộp.
 
 ## 1. Kết luận nhanh
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Video dài 5–10 phút | **Đạt** — 6:36 (396.1 giây) |
+| Video dài 5–10 phút | **Đạt** — bản mới 8:22 (502.27 giây) |
 | Độ phân giải tối thiểu 1080p, khung 16:9 | **Đạt** — 1920×1080, 16:9, 30 fps |
 | Dựng bằng Manim | **Đạt** — 6 scene trong `Manim/scenes/` |
 | Hình ảnh tự dựng, không chèn ảnh từ paper | **Đạt** — toàn bộ point cloud/đồ thị được vẽ bằng Manim |
 | Trích dẫn trên màn hình + references cuối video | **Đạt** — citation ở từng scene, reference list ở scene 06 |
-| Thuyết minh | **Đạt** — AI voice `edge-tts` (`en-US-GuyNeural`) |
-| Phụ đề xuyên suốt | **Đạt** — burn-in + SRT, coverage 99.33% |
-| Đăng tải công khai + hashtag bắt buộc | **Đạt** — https://youtu.be/hRRClo_x6BM |
-| Mã nguồn Manim chạy được | **Đạt** — đã render lại toàn bộ 6 scene |
+| Thuyết minh | **Đạt** — AI voice `edge-tts` (`en-US-AndrewMultilingualNeural`, rate `+7%`) |
+| Phụ đề xuyên suốt | **Đạt** — burn-in + SRT, 115 cue, coverage 97.4% (gap lớn nhất ~0.7 s) |
+| Nhạc nền | **Đạt** — ambient BGM tự sinh, không bản quyền |
+| Đăng tải công khai + hashtag bắt buộc | **Chưa** — URL hiện tại là bản cũ 6:36, cần upload lại bản 8:22 |
+| Mã nguồn Manim chạy được | **Đạt** — `render_all.py` render lại toàn bộ 6 scene |
 | Khai báo AI | **Đạt** — `Docs/ai-usage/M5.md` + `Report/sections/05_ai_use.typ` |
 
-**Kết luận:** video đã đạt các yêu cầu kỹ thuật, nội dung và đã có URL public. Gói nộp bài đã được tạo sẵn trong `Submission/`.
+**Kết luận:** code, narration, phụ đề và bản render mới đã sẵn sàng, nhưng video
+8:22 **chưa được đăng lại**; đây là việc còn lại trước khi nộp.
 
 ## 2. File video và media
 
 | File | Mô tả |
 |---|---|
-| `Manim/media/final.mp4` | Bản final có phụ đề burn-in |
+| `Manim/media/final.mp4` | Bản final có phụ đề burn-in + BGM |
 | `Manim/media/final_soft.mp4` | Bản final có subtitle track rời (`mov_text`) |
-| `Manim/subtitles/full.srt` | Phụ đề hợp nhất, 84 cue |
+| `Manim/subtitles/full.srt` | Phụ đề hợp nhất, 115 cue |
 | `Manim/audio/scene01.mp3` … `scene06.mp3` | Narration từng scene |
 | `Manim/audio/scene01.srt` … `scene06.srt` | Phụ đề gốc từng scene |
 | `Manim/audio/scene01.txt` … `scene06.txt` | Text narration từng scene |
+| `Manim/audio/beats.json` | Mốc beat đồng bộ narration/subtitle |
 
-Thông số `final.mp4`:
+Thông số `final.mp4` (bản 8:22):
 
 ```text
-Duration : 396.133 s (6:36)
+Duration : 502.265 s (8:22)
 Video    : H.264, 1920x1080, 30 fps, yuv420p
-Audio    : AAC, 44100 Hz, stereo, ≈ -16.1 LUFS
+Audio    : AAC, 48000 Hz, stereo (narration + ambient BGM)
 Subtitle : burn-in; bản final_soft.mp4 có thêm mov_text
 ```
+
+> Bản `Manim/media/final.mp4` đang có trên máy này vẫn là render cũ 6:36; chạy
+> `render_all.py` để tạo lại bản 8:22 trước khi đo/upload.
 
 ## 3. Bản đồ 6 scene
 
 | Scene | Thời gian | Nội dung | Citation |
 |---|---|---|---|
-| 01 | 0:00–0:47 | Vì sao k-means/CLARANS sai với hình cong và noise; so sánh với DBSCAN | Ester et al. 1996; Ng & Han 2002 |
-| 02 | 0:47–1:54 | Epsilon-neighborhood; core / border / noise | Ester et al. 1996, Definitions 1–3 |
-| 03 | 1:54–3:02 | Direct reachability, density-reachability, density-connectivity | Ester et al. 1996, Definitions 3–7, Lemmas 1–2 |
-| 04 | 3:02–4:13 | RegionQuery, seed queue, ExpandCluster | Ester et al. 1996, Section 4.1 |
-| 05 | 4:13–5:16 | Sorted 4-dist graph, knee, chọn Eps ≈ 0.025 | Ester et al. 1996, Section 4.2 |
-| 06 | 5:16–6:36 | Reproduction results, varying density, distance concentration, OPTICS/HDBSCAN, references | Ester et al. 1996; Ng & Han 2002; Beckmann et al. 1990; Ankerst et al. 1999; Pedregosa et al. 2011; Campello et al. 2013 |
+| 01 | 0:00–1:11 | Vì sao k-means/CLARANS sai với hình cong và noise; so sánh với DBSCAN | Ester et al. 1996; Ng & Han 2002 |
+| 02 | 1:11–2:22 | Epsilon-neighborhood; core / border / noise | Ester et al. 1996, Definitions 1–3 |
+| 03 | 2:22–3:50 | Direct reachability, density-reachability, density-connectivity | Ester et al. 1996, Definitions 3–7, Lemmas 1–2 |
+| 04 | 3:50–5:24 | RegionQuery, seed queue, ExpandCluster | Ester et al. 1996, Section 4.1; Beckmann et al. 1990 |
+| 05 | 5:24–6:42 | Sorted 4-dist graph, knee, chọn Eps ≈ 0.025 | Ester et al. 1996, Section 4.2 |
+| 06 | 6:42–8:22 | Reproduction results, varying density, distance concentration, OPTICS/HDBSCAN, references | Ester et al. 1996; Ng & Han 2002; Beyer et al. 1999; Ankerst et al. 1999; Campello et al. 2013 |
 
 ## 4. Đối chiếu yêu cầu môn học
 
@@ -56,7 +67,7 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 
 ### 4.1. Thời lượng và định dạng
 
-- [x] Video dài **5–10 phút** → 6:36.
+- [x] Video dài **5–10 phút** → 8:22 (502.27 giây).
 - [x] Độ phân giải **tối thiểu 1080p** → 1920×1080.
 - [x] Khung hình **16:9** cho YouTube/Facebook.
 - [x] Định dạng file phát được phổ biến → MP4/H.264/AAC.
@@ -70,16 +81,16 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 - [x] **Không chèn ảnh từ paper**; mọi hình đều được dựng lại bằng Manim.
 - [x] Citation xuất hiện **trên màn hình tại thời điểm sử dụng**.
 - [x] Danh mục references ở **cuối video** (scene 06).
-- [ ] Nhạc nền: **không bắt buộc**; bản hiện tại không có nhạc nền. Nếu muốn tăng điểm trình bày, có thể thêm nhạc bản quyền hợp lệ với âm lượng nhỏ.
+- [x] Nhạc nền: ambient BGM tự sinh bằng `Manim/scripts/generate_bgm.py` (không bản quyền, âm lượng nhỏ dưới narration).
 
 ### 4.3. Thuyết minh và phụ đề
 
-- [x] Có thuyết minh bằng AI Voice (`edge-tts`, `en-US-GuyNeural`).
-- [x] Giọng đọc rõ, khớp với timeline từng scene.
+- [x] Có thuyết minh bằng AI Voice (`edge-tts`, `en-US-AndrewMultilingualNeural`, rate `+7%`).
+- [x] Giọng đọc rõ, khớp beat với timeline từng scene (`Manim/audio/beats.json`).
 - [x] Ngôn ngữ thuyết minh: tiếng Anh (môn học cho phép tự chọn).
 - [x] **Phụ đề xuyên suốt** video.
 - [x] Có cả bản burn-in và file `.srt` rời.
-- [x] Coverage phụ đề **99.33%** runtime (yêu cầu nội bộ ≥99%).
+- [x] Coverage phụ đề **97.4%** runtime, 115 cue, gap lớn nhất ~0.7 s (không có khoảng trống dài).
 
 ### 4.4. Đăng tải
 
@@ -145,10 +156,13 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 | `Manim/scenes/limitations.py` | Scene 06 |
 | `Manim/assets/scene_data/*.csv` | Data seed 42 cho các scene |
 | `Manim/scripts/export_scene_data.py` | Xuất CSV từ `Source` |
-| `Manim/scripts/assemble_video.py` | Tính timing, merge SRT, cập nhật manifest |
+| `Manim/scripts/generate_voiceover.py` | Sinh narration + SRT + `beats.json` |
+| `Manim/scripts/generate_bgm.py` | Sinh nhạc nền ambient không bản quyền |
+| `Manim/scripts/render_all.py` | Render 6 scene + mux + phụ đề + BGM + final |
+| `Manim/scripts/assemble_video.py` | Helper timing/SRT cũ (ngoài pipeline mới) |
 | `Manim/script.md` | Storyboard + narration cuối |
-| `Manim/README.md` | Hướng dẫn render, TTS, assembly |
-| `Manim/audio/` | MP3 + SRT + text từng scene |
+| `Manim/README.md` | Hướng dẫn pipeline mới (`generate_voiceover` → `render_all`) |
+| `Manim/audio/` | MP3 + SRT + text + `beats.json` từng scene |
 | `Manim/subtitles/full.srt` | Phụ đề hợp nhất |
 | `Manim/media/final.mp4` | Video final burn-in |
 | `Manim/media/final_soft.mp4` | Video final có subtitle track |
@@ -161,7 +175,7 @@ Nguồn: `Docs/ML - Course Project.pdf`, mục **Phần video trực quan hóa**
 | `Manim/` | Có |
 | `Report/Report.pdf` | Có |
 | `url.txt` | **Đã có URL public** |
-| Tên file nộp `MSSV1_MSSV2_...` | **Đã tạo** `Submission/24127052_24127345_24127342_24127201_24127346.zip` (3.5 MB) |
+| Tên file nộp `MSSV1_MSSV2_...` | **Cần tạo lại** sau khi upload bản 8:22 và cập nhật `url.txt` |
 
 ## 6. Cách tự kiểm tra video
 
@@ -179,8 +193,11 @@ Kỳ vọng:
 width=1920
 height=1080
 r_frame_rate=30/1
-duration≈396.1
+duration≈502.3
 ```
+
+Nếu `duration≈396.1`, đó là bản render cũ 6:36; chạy lại
+`render_all.py --quality h` để có bản 8:22.
 
 ### 6.2. Kiểm tra phụ đề
 
@@ -189,14 +206,15 @@ python - <<'PY'
 import srt
 from pathlib import Path
 cues = list(srt.parse(Path("Manim/subtitles/full.srt").read_text()))
-total = 396.133
+total = 502.265
 covered = sum((c.end - c.start).total_seconds() for c in cues)
 print("cues:", len(cues))
 print("coverage:", covered / total * 100)
 PY
 ```
 
-Kỳ vọng: khoảng **84 cue**, coverage **>99%**.
+Kỳ vọng: khoảng **115 cue**, coverage **~97.4%**, không có gap nào dài hơn
+khoảng 0.7 giây.
 
 ### 6.3. Xem video
 
@@ -227,17 +245,19 @@ Kết quả hiện tại:
 
 ```text
 ruff: All checks passed!
-pytest: 39 passed
+pytest: 48 passed
 ```
 
 ## 7. Việc còn lại trước khi nộp
 
-- [x] Upload `Manim/media/final.mp4` lên YouTube/Facebook ở chế độ **Public**.
-- [x] Thêm hashtag `#fithcmus #machinelearning #ai #ml` vào title/description.
-- [x] Dán URL public vào `url.txt` (chỉ một URL, bỏ comment/placeholder).
-- [x] Nhờ M1 cập nhật `Report/main.typ` mục **Video URL**.
-- [x] Đóng gói file nộp theo mẫu `MSSV1_MSSV2_...`; file zip 3.5 MB (<25 MB).
-- [ ] Kiểm tra lại các mục report còn TODO: §1.1.1, §1.1.3 (M1), course links/`03_bonus.typ` (M4), `04_team.typ` còn `TBD`.
+- [ ] Render lại bản 8:22 bằng `uv run --no-sync python Manim/scripts/render_all.py --quality h --workers 1`.
+- [ ] Upload bản 8:22 lên YouTube/Facebook ở chế độ **Public**.
+- [ ] Thêm hashtag `#fithcmus #machinelearning #ai #ml` vào title/description.
+- [ ] Dán URL public mới vào `url.txt` (chỉ một URL).
+- [ ] Nhờ M1 cập nhật `Report/main.typ` mục **Video URL**.
+- [ ] Biên dịch lại `Report/Report.pdf` (`typst compile Report/main.typ Report/Report.pdf`); bản trên máy này vẫn là PDF cũ.
+- [ ] Đóng gói lại file nộp theo mẫu `MSSV1_MSSV2_...`.
+- [x] Report không còn TODO/TBD (đã hoàn tất §1.1.1–§1.1.3 và `04_team.typ`).
 
 ## 8. Ghi chú kỹ thuật
 
@@ -245,3 +265,8 @@ pytest: 39 passed
 - Video render ở **30 fps**; môn học chỉ yêu cầu tối thiểu 1080p, không bắt buộc 60 fps.
 - `Manim/media/` bị gitignore; file video final nằm local, không commit vào repo.
 - Bản `final_soft.mp4` có subtitle track rời; bản `final.mp4` đã burn phụ đề trực tiếp.
+- Narration + phụ đề + BGM được tạo tự động bởi `generate_voiceover.py`,
+  `generate_bgm.py`, và `render_all.py`; `assemble_video.py` cũ không còn nằm
+  trong pipeline chính.
+- Phụ đề mới bám beat nên coverage ~97.4% (có các khoảng lặng ngắn giữa câu),
+  không phải lỗi thiếu phụ đề.
