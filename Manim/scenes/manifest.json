@@ -1,0 +1,109 @@
+{
+  "video": {
+    "title": "DBSCAN: Density-Based Clustering",
+    "language": "en",
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "source_paper": "ester1996dbscan"
+  },
+  "scenes": [
+    {
+      "id": "01",
+      "file": "intro.py",
+      "class": "IntroScene",
+      "title": "Why density-based clustering",
+      "target_seconds": 60,
+      "actual_seconds": 71.466,
+      "data_assets": [
+        "db2.csv"
+      ],
+      "citations": [
+        "ester1996dbscan",
+        "ng2002clarans"
+      ],
+      "status": "assembled"
+    },
+    {
+      "id": "02",
+      "file": "definitions.py",
+      "class": "DefinitionsScene",
+      "title": "Core, border, and noise points",
+      "target_seconds": 90,
+      "actual_seconds": 70.2,
+      "data_assets": [
+        "db1.csv"
+      ],
+      "citations": [
+        "ester1996dbscan"
+      ],
+      "status": "assembled"
+    },
+    {
+      "id": "03",
+      "file": "reachability.py",
+      "class": "ReachabilityScene",
+      "title": "Density-reachability and connectivity",
+      "target_seconds": 90,
+      "actual_seconds": 88.833,
+      "data_assets": [
+        "algorithm_points.csv"
+      ],
+      "citations": [
+        "ester1996dbscan"
+      ],
+      "status": "assembled"
+    },
+    {
+      "id": "04",
+      "file": "algorithm.py",
+      "class": "AlgorithmScene",
+      "title": "RegionQuery and cluster expansion",
+      "target_seconds": 90,
+      "actual_seconds": 93.8,
+      "data_assets": [
+        "algorithm_points.csv"
+      ],
+      "citations": [
+        "ester1996dbscan",
+        "beckmann1990rstar"
+      ],
+      "status": "assembled"
+    },
+    {
+      "id": "05",
+      "file": "kdist.py",
+      "class": "KDistScene",
+      "title": "Choosing Eps from the sorted k-dist graph",
+      "target_seconds": 60,
+      "actual_seconds": 77.366,
+      "data_assets": [
+        "kdist_db2.csv"
+      ],
+      "citations": [
+        "ester1996dbscan"
+      ],
+      "status": "assembled"
+    },
+    {
+      "id": "06",
+      "file": "limitations.py",
+      "class": "LimitationsScene",
+      "title": "Limitations, alternatives, and references",
+      "target_seconds": 60,
+      "actual_seconds": 100.6,
+      "data_assets": [
+        "db1.csv",
+        "db3.csv"
+      ],
+      "citations": [
+        "ester1996dbscan",
+        "ng2002clarans",
+        "beyer1999nearest",
+        "ankerst1999optics",
+        "campello2013hdbscan"
+      ],
+      "status": "assembled"
+    }
+  ]
+}

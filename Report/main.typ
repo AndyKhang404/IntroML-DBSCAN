@@ -46,7 +46,7 @@
     align: (left, left),
     [*Student IDs & Names:*], [24127052 – Phùng Bảo Khang (M1, Lead) \ 24127345 – Nguyễn Minh Đức (M2) \ 24127342 – Nguyễn Phạm Tuấn Đạt (M3) \ 24127201 – Nguyễn Hoàng Bảo Long (M4) \ 24127346 – Văn Phú Đức (M5)],
     [*Repository:*], [https://github.com/AndyKhang404/IntroML-DBSCAN],
-    [*Video URL:*], [See `url.txt` (pending upload)],
+    [*Video URL:*], [#link("https://youtu.be/-XXPGnlf7MY")[https://youtu.be/-XXPGnlf7MY]],
   )
 ]
 

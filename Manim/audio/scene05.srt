@@ -1,0 +1,78 @@
+1
+00:00:00,000 --> 00:00:03,003
+DBSCAN freed us from guessing the number of
+clusters.
+
+2
+00:00:03,003 --> 00:00:07,651
+Yet a crucial practical question remains: how do
+we pick a good value for epsilon?
+
+3
+00:00:07,931 --> 00:00:13,166
+The paper offers a clean geometric heuristic
+called the sorted k-dist graph. Fix k,
+
+4
+00:00:13,166 --> 00:00:16,887
+typically four for two-dimensional data. For every
+point p,
+
+5
+00:00:16,887 --> 00:00:20,041
+measure the distance to its k-th nearest neighbor.
+
+6
+00:00:20,321 --> 00:00:24,345
+Points packed inside a dense cluster have a very
+small k-dist.
+
+7
+00:00:24,345 --> 00:00:29,472
+Isolated noise points sitting far from everyone
+else have a much larger k-dist.
+
+8
+00:00:29,752 --> 00:00:35,600
+Now sort every point in the dataset from largest
+k-dist on the left to smallest on the right.
+
+9
+00:00:35,600 --> 00:00:41,259
+On our synthetic DB2 dataset, this produces a
+sharp drop followed by a long, flat plateau.
+
+10
+00:00:41,539 --> 00:00:45,456
+Look right at the elbow, or first valley, of the
+curve.
+
+11
+00:00:45,456 --> 00:00:51,722
+Ester and colleagues propose setting epsilon right
+at that threshold—here, around 0.025.
+
+12
+00:00:51,722 --> 00:00:55,069
+Everything to the left becomes candidate noise,
+
+13
+00:00:55,069 --> 00:00:58,986
+and everything to the right is dense enough to
+cluster.
+
+14
+00:00:59,266 --> 00:01:04,241
+Remember that k-dist excludes the point itself
+while N epsilon includes it,
+
+15
+00:01:04,241 --> 00:01:10,544
+so setting epsilon to the 4-dist guarantees at
+least five points in a core neighborhood. Still,
+
+16
+00:01:10,544 --> 00:01:16,714
+this is a heuristic: when clusters have different
+densities, a single elbow can be ambiguous.
+

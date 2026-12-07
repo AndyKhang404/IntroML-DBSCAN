@@ -1,0 +1,101 @@
+1
+00:00:00,000 --> 00:00:04,424
+Those two lemmas turn directly into a wonderfully
+simple algorithm.
+
+2
+00:00:04,424 --> 00:00:08,783
+DBSCAN scans through the dataset one unclassified
+point at a time,
+
+3
+00:00:08,783 --> 00:00:13,141
+running a RegionQuery to find every point within
+distance epsilon.
+
+4
+00:00:13,421 --> 00:00:19,916
+Suppose the first point we inspect is isolated.
+Its neighborhood has fewer than MinPts points,
+
+5
+00:00:19,916 --> 00:00:23,648
+so DBSCAN tentatively labels it as noise and moves
+on.
+
+6
+00:00:23,928 --> 00:00:28,108
+Next, we hit a core point. Immediately, it sparks
+a brand-new cluster.
+
+7
+00:00:28,108 --> 00:00:33,483
+Every point in its epsilon-neighborhood is
+assigned to this cluster and placed into a live
+
+8
+00:00:33,483 --> 00:00:34,140
+seed queue.
+
+9
+00:00:34,420 --> 00:00:40,233
+Now DBSCAN drains the queue one seed at a time.
+Whenever a popped seed is itself a core point,
+
+10
+00:00:40,233 --> 00:00:44,439
+its newly discovered neighbors join the cluster
+and enter the queue.
+
+11
+00:00:44,439 --> 00:00:48,953
+Even a point previously marked as noise can be
+rescued as a border point.
+
+12
+00:00:49,233 --> 00:00:54,618
+When a popped seed turns out to be a border point,
+its neighborhood is too small to expand further,
+
+13
+00:00:54,618 --> 00:00:57,011
+so the wave naturally stops at the boundary.
+
+14
+00:00:57,291 --> 00:01:00,374
+Once the queue empties, Cluster 1 is complete.
+
+15
+00:01:00,374 --> 00:01:06,138
+The scan continues until it meets another
+unclassified core point, igniting Cluster 2,
+
+16
+00:01:06,138 --> 00:01:09,154
+while true outliers remain labelled as noise.
+
+17
+00:01:09,434 --> 00:01:14,161
+How fast is this? Because each point triggers at
+most one RegionQuery,
+
+18
+00:01:14,161 --> 00:01:18,550
+a naive brute-force scan checks all pairs in O of
+n squared time.
+
+19
+00:01:18,550 --> 00:01:22,129
+But with a spatial index—an R-star tree in the
+paper,
+
+20
+00:01:22,129 --> 00:01:28,072
+or a KD-tree in our implementation—each query
+prunes distant regions in O of log n time,
+
+21
+00:01:28,072 --> 00:01:33,136
+bringing total runtime down to O of n log n on
+average, with linear memory.
+

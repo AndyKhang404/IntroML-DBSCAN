@@ -1,0 +1,305 @@
+{
+  "01": {
+    "duration": 71.44,
+    "beats": [
+      {
+        "id": "s01_01_hook",
+        "start": 0.0,
+        "speech_duration": 9.2729,
+        "slot_duration": 9.5529,
+        "text": "Take a look at this cloud of points. Even without a single formula, your eyes immediately see two curved crescents, plus a handful of stray outliers."
+      },
+      {
+        "id": "s01_02_kmeans_setup",
+        "start": 9.5529,
+        "speech_duration": 8.5915,
+        "slot_duration": 8.8715,
+        "text": "Now suppose we hand this dataset to a classic partitioning method, like k-means or CLARANS. First, we have to guess the number of clusters in advance."
+      },
+      {
+        "id": "s01_03_kmeans_fail",
+        "start": 18.4244,
+        "speech_duration": 12.7625,
+        "slot_duration": 13.0425,
+        "text": "Because these methods assign every point to its nearest center, they carve the space with straight, convex boundaries. That single cut slices both crescents right in half, and forces every outlier into a cluster."
+      },
+      {
+        "id": "s01_04_shift",
+        "start": 31.4669,
+        "speech_duration": 9.0172,
+        "slot_duration": 9.2972,
+        "text": "So here is the key shift in perspective. What if we stopped asking which center a point is closest to, and instead asked: where is the data locally dense?"
+      },
+      {
+        "id": "s01_05_dbscan_wave",
+        "start": 40.7641,
+        "speech_duration": 14.4011,
+        "slot_duration": 14.6811,
+        "text": "That is the core idea behind DBSCAN. By following chains of dense neighborhoods, it effortlessly traces curved, interlocking shapes, discovers the number of clusters on its own, and leaves isolated points untouched as noise."
+      },
+      {
+        "id": "s01_06_title",
+        "start": 55.4452,
+        "speech_duration": 15.3448,
+        "slot_duration": 15.9948,
+        "text": "Introduced by Ester, Kriegel, Sander, and Xu at KDD in 1996, DBSCAN stands for Density-Based Spatial Clustering of Applications with Noise. Let's unpack how such a simple local rule produces such clean global structure."
+      }
+    ]
+  },
+  "02": {
+    "duration": 70.187,
+    "beats": [
+      {
+        "id": "s02_01_params",
+        "start": 0.0,
+        "speech_duration": 7.7439,
+        "slot_duration": 8.0239,
+        "text": "Everything in DBSCAN rests on just two parameters: a radius called epsilon, and a density threshold called MinPts."
+      },
+      {
+        "id": "s02_02_neighborhood",
+        "start": 8.0239,
+        "speech_duration": 7.8191,
+        "slot_duration": 8.0991,
+        "text": "Pick any point p in our dataset. Its epsilon-neighborhood is simply the set of all points whose distance to p is at most epsilon."
+      },
+      {
+        "id": "s02_03_self_include",
+        "start": 16.123,
+        "speech_duration": 8.7057,
+        "slot_duration": 8.9857,
+        "text": "One small detail from the 1996 paper: p itself is always included in its own neighborhood, because its distance to itself is zero."
+      },
+      {
+        "id": "s02_04_core",
+        "start": 25.1087,
+        "speech_duration": 10.661,
+        "slot_duration": 10.941,
+        "text": "Now let's count the points inside this circle. When the count reaches at least MinPts\u2014here, four or more\u2014we call p a core point. Core points live in the dense interior of a cluster."
+      },
+      {
+        "id": "s02_05_border",
+        "start": 36.0497,
+        "speech_duration": 13.5959,
+        "slot_duration": 13.8759,
+        "text": "What if we slide the same epsilon-circle over to the edge? This point has fewer than four points inside its circle, so it cannot be a core point. Yet it still lies within epsilon of a core point, so it joins that cluster as a border point."
+      },
+      {
+        "id": "s02_06_noise",
+        "start": 49.9256,
+        "speech_duration": 10.1847,
+        "slot_duration": 10.4647,
+        "text": "Finally, move to an isolated point out in sparse space. Its neighborhood has too few points, and no core point can reach it. DBSCAN classifies it as noise."
+      },
+      {
+        "id": "s02_07_summary",
+        "start": 60.3904,
+        "speech_duration": 9.1462,
+        "slot_duration": 9.7962,
+        "text": "Core, border, and noise. With no global loss function and no fixed number of clusters, this single local test is the entire foundation of the algorithm."
+      }
+    ]
+  },
+  "03": {
+    "duration": 88.814,
+    "beats": [
+      {
+        "id": "s03_01_direct",
+        "start": 0.0,
+        "speech_duration": 15.75,
+        "slot_duration": 16.03,
+        "text": "Local neighborhoods tell us which points are dense. Next, we need a way to stitch those neighborhoods together into full clusters. We say a point p is directly density-reachable from q if p lies inside q's epsilon-neighborhood, and q is a core point."
+      },
+      {
+        "id": "s03_02_asymmetry",
+        "start": 16.03,
+        "speech_duration": 14.0314,
+        "slot_duration": 14.3114,
+        "text": "Notice something subtle here: this relation is not symmetric. A core point q can reach a border point p, because q has enough neighbors. But from p's point of view, its circle is too sparse, so p cannot reach back to q."
+      },
+      {
+        "id": "s03_03_chain",
+        "start": 30.3415,
+        "speech_duration": 15.3737,
+        "slot_duration": 15.6537,
+        "text": "Now string these steps together. If we can hop from point to point through a chain of direct density-reachable steps, then the final point is density-reachable from the start. Every stepping stone along the way must be a core point, while the very last point may be a border point."
+      },
+      {
+        "id": "s03_04_connected",
+        "start": 45.9951,
+        "speech_duration": 13.8352,
+        "slot_duration": 14.1152,
+        "text": "This still leaves a question: how do two border points on opposite edges of the same cluster relate to each other? Neither can reach the other. Instead, we call them density-connected if some core point o can reach both of them. That restores symmetry."
+      },
+      {
+        "id": "s03_05_cluster_def",
+        "start": 60.1103,
+        "speech_duration": 15.6647,
+        "slot_duration": 15.9447,
+        "text": "With that, Ester and colleagues define a cluster cleanly: it is a non-empty set that is both maximal\u2014every point reachable from inside is already included\u2014and density-connected\u2014every pair shares a common core ancestor. Anything left out is noise."
+      },
+      {
+        "id": "s03_06_lemmas",
+        "start": 76.055,
+        "speech_duration": 12.1094,
+        "slot_duration": 12.7594,
+        "text": "And this leads to the paper's two key lemmas. Starting from any core point in a cluster and collecting everything density-reachable from it recovers the exact same cluster, no matter which core point you picked first."
+      }
+    ]
+  },
+  "04": {
+    "duration": 93.787,
+    "beats": [
+      {
+        "id": "s04_01_scan",
+        "start": 0.0,
+        "speech_duration": 13.1416,
+        "slot_duration": 13.4216,
+        "text": "Those two lemmas turn directly into a wonderfully simple algorithm. DBSCAN scans through the dataset one unclassified point at a time, running a RegionQuery to find every point within distance epsilon."
+      },
+      {
+        "id": "s04_02_noise_first",
+        "start": 13.4216,
+        "speech_duration": 10.2267,
+        "slot_duration": 10.5067,
+        "text": "Suppose the first point we inspect is isolated. Its neighborhood has fewer than MinPts points, so DBSCAN tentatively labels it as noise and moves on."
+      },
+      {
+        "id": "s04_03_seed_core",
+        "start": 23.9283,
+        "speech_duration": 10.2118,
+        "slot_duration": 10.4917,
+        "text": "Next, we hit a core point. Immediately, it sparks a brand-new cluster. Every point in its epsilon-neighborhood is assigned to this cluster and placed into a live seed queue."
+      },
+      {
+        "id": "s04_04_expand",
+        "start": 34.4201,
+        "speech_duration": 14.5339,
+        "slot_duration": 14.8139,
+        "text": "Now DBSCAN drains the queue one seed at a time. Whenever a popped seed is itself a core point, its newly discovered neighbors join the cluster and enter the queue. Even a point previously marked as noise can be rescued as a border point."
+      },
+      {
+        "id": "s04_05_border_stop",
+        "start": 49.234,
+        "speech_duration": 7.7778,
+        "slot_duration": 8.0578,
+        "text": "When a popped seed turns out to be a border point, its neighborhood is too small to expand further, so the wave naturally stops at the boundary."
+      },
+      {
+        "id": "s04_06_finish_clusters",
+        "start": 57.2918,
+        "speech_duration": 11.8624,
+        "slot_duration": 12.1424,
+        "text": "Once the queue empties, Cluster 1 is complete. The scan continues until it meets another unclassified core point, igniting Cluster 2, while true outliers remain labelled as noise."
+      },
+      {
+        "id": "s04_07_complexity",
+        "start": 69.4342,
+        "speech_duration": 23.7026,
+        "slot_duration": 24.3526,
+        "text": "How fast is this? Because each point triggers at most one RegionQuery, a naive brute-force scan checks all pairs in O of n squared time. But with a spatial index\u2014an R-star tree in the paper, or a KD-tree in our implementation\u2014each query prunes distant regions in O of log n time, bringing total runtime down to O of n log n on average, with linear memory."
+      }
+    ]
+  },
+  "05": {
+    "duration": 77.365,
+    "beats": [
+      {
+        "id": "s05_01_question",
+        "start": 0.0,
+        "speech_duration": 7.6513,
+        "slot_duration": 7.9313,
+        "text": "DBSCAN freed us from guessing the number of clusters. Yet a crucial practical question remains: how do we pick a good value for epsilon?"
+      },
+      {
+        "id": "s05_02_kdist_def",
+        "start": 7.9313,
+        "speech_duration": 12.1103,
+        "slot_duration": 12.3903,
+        "text": "The paper offers a clean geometric heuristic called the sorted k-dist graph. Fix k, typically four for two-dimensional data. For every point p, measure the distance to its k-th nearest neighbor."
+      },
+      {
+        "id": "s05_03_contrast",
+        "start": 20.3216,
+        "speech_duration": 9.1508,
+        "slot_duration": 9.4308,
+        "text": "Points packed inside a dense cluster have a very small k-dist. Isolated noise points sitting far from everyone else have a much larger k-dist."
+      },
+      {
+        "id": "s05_04_curve",
+        "start": 29.7525,
+        "speech_duration": 11.507,
+        "slot_duration": 11.787,
+        "text": "Now sort every point in the dataset from largest k-dist on the left to smallest on the right. On our synthetic DB2 dataset, this produces a sharp drop followed by a long, flat plateau."
+      },
+      {
+        "id": "s05_05_knee",
+        "start": 41.5395,
+        "speech_duration": 17.4465,
+        "slot_duration": 17.7265,
+        "text": "Look right at the elbow, or first valley, of the curve. Ester and colleagues propose setting epsilon right at that threshold\u2014here, around 0.025. Everything to the left becomes candidate noise, and everything to the right is dense enough to cluster."
+      },
+      {
+        "id": "s05_06_caveat",
+        "start": 59.266,
+        "speech_duration": 17.4486,
+        "slot_duration": 18.0986,
+        "text": "Remember that k-dist excludes the point itself while N epsilon includes it, so setting epsilon to the 4-dist guarantees at least five points in a core neighborhood. Still, this is a heuristic: when clusters have different densities, a single elbow can be ambiguous."
+      }
+    ]
+  },
+  "06": {
+    "duration": 100.597,
+    "beats": [
+      {
+        "id": "s06_01_repro",
+        "start": 0.0,
+        "speech_duration": 8.4696,
+        "slot_duration": 8.7496,
+        "text": "Let's see how DBSCAN performs in our full reproduction of the paper's three synthetic benchmarks against CLARANS, measured by Adjusted Rand Index."
+      },
+      {
+        "id": "s06_02_bars",
+        "start": 8.7496,
+        "speech_duration": 22.4561,
+        "slot_duration": 22.7361,
+        "text": "On DB1, DBSCAN reaches 0.924 versus 0.860 for CLARANS. On the interlocking crescents of DB2, the gap explodes: 0.977 versus 0.281. And on DB3's nested structures, DBSCAN scores 0.941 while CLARANS drops to 0."
+      },
+      {
+        "id": "s06_03_limitation_density",
+        "start": 31.4857,
+        "speech_duration": 12.3604,
+        "slot_duration": 12.6404,
+        "text": "Yet DBSCAN is not magic. Its first major limitation comes from using one global epsilon everywhere. Imagine two tight, dense clusters sitting next to one wide, sparse cluster."
+      },
+      {
+        "id": "s06_04_density_tradeoff",
+        "start": 44.126,
+        "speech_duration": 12.4127,
+        "slot_duration": 12.6927,
+        "text": "With a small epsilon, the dense clusters separate cleanly, but the sparse cluster dissolves into noise. Increase epsilon enough to capture the sparse cluster, and the two dense clusters merge into one."
+      },
+      {
+        "id": "s06_05_highdim",
+        "start": 56.8187,
+        "speech_duration": 15.5383,
+        "slot_duration": 15.8183,
+        "text": "Second, in high-dimensional spaces, distances concentrate: the ratio between nearest and farthest neighbors collapses from 0.98 in two dimensions down to 0.14 at 512 dimensions, making any fixed epsilon lose contrast."
+      },
+      {
+        "id": "s06_06_descendants",
+        "start": 72.637,
+        "speech_duration": 13.0598,
+        "slot_duration": 13.3398,
+        "text": "To overcome that single-scale limit, later algorithms generalized the idea: OPTICS orders points by reachability across all radii at once, and HDBSCAN extracts stable clusters from an entire hierarchy of densities."
+      },
+      {
+        "id": "s06_07_outro",
+        "start": 85.9769,
+        "speech_duration": 13.97,
+        "slot_duration": 14.62,
+        "text": "Nearly thirty years on, DBSCAN remains a cornerstone of unsupervised learning: no fixed k, arbitrary shapes, and explicit noise detection from one elegant local rule. All references are on screen. Thanks for watching."
+      }
+    ]
+  }
+}
