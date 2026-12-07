@@ -119,9 +119,8 @@ minutes, with narration, BGM, and subtitles for the whole runtime.
 - Put the public URL in `url.txt` (see `contracts/publication-record.md`).
 - Tell M1 to update the report title block's "Video URL" field.
 
-> **Pending:** the current public URL (`https://youtu.be/hRRClo_x6BM`) is the
-> earlier 6:36 cut. The repository now produces the 8:22 (502.27 s) build, so
-> re-upload and update `url.txt` + `Report/main.typ` before submission.
+> **Published:** `https://youtu.be/-XXPGnlf7MY` is the 8:22 (502.27 s) build and
+> matches `url.txt` + `Report/main.typ`.
 
 **Expected**: the URL opens in a private window, matches the 8:22 build, and the
 four hashtags are present.

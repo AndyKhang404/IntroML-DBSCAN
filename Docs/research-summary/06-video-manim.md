@@ -28,8 +28,7 @@ Video dài **5–10 phút**, trình bày lại **ý tưởng chính** của pape
 | Số cue phụ đề | 115 |
 | Coverage | 97.4% runtime (gap lớn nhất ~0.7 s) |
 
-> Bản public hiện tại https://youtu.be/hRRClo_x6BM vẫn là bản cũ 6:36; cần
-> upload lại bản 8:22.
+> Bản public: https://youtu.be/-XXPGnlf7MY (8:22, 502 s).
 
 ## 3. Storyboard 6 scene
 
@@ -218,8 +217,8 @@ mpv Manim/media/final.mp4
 - [x] Phụ đề xuyên suốt.
 - [x] Tối thiểu 1080p, 16:9.
 - [x] Có nhạc nền ambient không bản quyền.
-- [ ] Upload public bản 8:22 + hashtag (URL hiện tại vẫn là bản 6:36).
-- [ ] Cập nhật `url.txt` và Video URL trong report sau khi upload lại.
+- [x] Upload public bản 8:22 + hashtag — https://youtu.be/-XXPGnlf7MY.
+- [x] Cập nhật `url.txt` và Video URL trong report.
 
 Chi tiết checklist: xem `Docs/video-qa-checklist.md`.
 

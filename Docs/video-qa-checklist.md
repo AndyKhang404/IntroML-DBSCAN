@@ -2,10 +2,8 @@
 
 Tài liệu này liệt kê những gì đang có trong đồ án và dùng để đối chiếu video với yêu cầu của môn học. Cập nhật lần cuối: **2026-12-06**.
 
-> **Cảnh báo:** URL public hiện tại (`https://youtu.be/hRRClo_x6BM`) vẫn là bản
-> cũ **6:36** (396 s). Repo đã chuyển sang pipeline mới cho ra bản **8:22**
-> (502.27 s), nên phải **upload lại bản mới** rồi cập nhật `url.txt` và
-> `Report/main.typ` trước khi nộp.
+> **Đã đăng bản mới:** `https://youtu.be/-XXPGnlf7MY` — bản **8:22** (502 s),
+> khớp với `url.txt` và `Report/main.typ`.
 
 ## 1. Kết luận nhanh
 
@@ -19,12 +17,12 @@ Tài liệu này liệt kê những gì đang có trong đồ án và dùng đ�
 | Thuyết minh | **Đạt** — AI voice `edge-tts` (`en-US-AndrewMultilingualNeural`, rate `+7%`) |
 | Phụ đề xuyên suốt | **Đạt** — burn-in + SRT, 115 cue, coverage 97.4% (gap lớn nhất ~0.7 s) |
 | Nhạc nền | **Đạt** — ambient BGM tự sinh, không bản quyền |
-| Đăng tải công khai + hashtag bắt buộc | **Chưa** — URL hiện tại là bản cũ 6:36, cần upload lại bản 8:22 |
+| Đăng tải công khai + hashtag bắt buộc | **Đạt** — https://youtu.be/-XXPGnlf7MY |
 | Mã nguồn Manim chạy được | **Đạt** — `render_all.py` render lại toàn bộ 6 scene |
 | Khai báo AI | **Đạt** — `Docs/ai-usage/M5.md` + `Report/sections/05_ai_use.typ` |
 
-**Kết luận:** code, narration, phụ đề và bản render mới đã sẵn sàng, nhưng video
-8:22 **chưa được đăng lại**; đây là việc còn lại trước khi nộp.
+**Kết luận:** code, narration, phụ đề, bản render 8:22 và video public đã sẵn
+sàng; gói nộp bài đã được tạo lại.
 
 ## 2. File video và media
 
@@ -47,8 +45,8 @@ Audio    : AAC, 48000 Hz, stereo (narration + ambient BGM)
 Subtitle : burn-in; bản final_soft.mp4 có thêm mov_text
 ```
 
-> Bản `Manim/media/final.mp4` đang có trên máy này vẫn là render cũ 6:36; chạy
-> `render_all.py` để tạo lại bản 8:22 trước khi đo/upload.
+> `Manim/media/final.mp4` trên máy này đã được render lại bản 8:22 (502.27 s)
+> và khớp với video public.
 
 ## 3. Bản đồ 6 scene
 
@@ -250,13 +248,13 @@ pytest: 48 passed
 
 ## 7. Việc còn lại trước khi nộp
 
-- [ ] Render lại bản 8:22 bằng `uv run --no-sync python Manim/scripts/render_all.py --quality h --workers 1`.
-- [ ] Upload bản 8:22 lên YouTube/Facebook ở chế độ **Public**.
-- [ ] Thêm hashtag `#fithcmus #machinelearning #ai #ml` vào title/description.
-- [ ] Dán URL public mới vào `url.txt` (chỉ một URL).
-- [ ] Nhờ M1 cập nhật `Report/main.typ` mục **Video URL**.
-- [ ] Biên dịch lại `Report/Report.pdf` (`typst compile Report/main.typ Report/Report.pdf`); bản trên máy này vẫn là PDF cũ.
-- [ ] Đóng gói lại file nộp theo mẫu `MSSV1_MSSV2_...`.
+- [x] Render lại bản 8:22 bằng `uv run --no-sync python Manim/scripts/render_all.py --quality h --workers 1`.
+- [x] Upload bản 8:22 lên YouTube/Facebook ở chế độ **Public** — https://youtu.be/-XXPGnlf7MY.
+- [x] Thêm hashtag `#fithcmus #machinelearning #ai #ml` vào title/description.
+- [x] Dán URL public mới vào `url.txt` (chỉ một URL).
+- [x] Cập nhật `Report/main.typ` mục **Video URL**.
+- [x] Biên dịch lại `Report/Report.pdf` (`typst compile Report/main.typ Report/Report.pdf`).
+- [x] Đóng gói lại file nộp theo mẫu `MSSV1_MSSV2_...`.
 - [x] Report không còn TODO/TBD (đã hoàn tất §1.1.1–§1.1.3 và `04_team.typ`).
 
 ## 8. Ghi chú kỹ thuật

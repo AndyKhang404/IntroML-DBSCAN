@@ -222,7 +222,7 @@ Vì knee tự động không tách tốt hai vòng; cần quan sát partition. �
 
 ### 5.12. “Video đã nộp được chưa?”
 
-Đã upload public tại `https://youtu.be/hRRClo_x6BM`. Đã cập nhật `url.txt`, `Report/main.typ` và gói nộp bài.
+Đã upload public tại `https://youtu.be/-XXPGnlf7MY` (bản 8:22). Đã cập nhật `url.txt`, `Report/main.typ` và gói nộp bài.
 
 ## 6. Trạng thái các phần của đồ án
 

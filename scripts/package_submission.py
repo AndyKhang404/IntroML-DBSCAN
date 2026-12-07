@@ -60,7 +60,7 @@ def write_submission_readme(dest: Path, url: str) -> None:
 
 ## Before zipping
 
-1. Replace the placeholder in `url.txt` with the real public URL.
+1. Confirm `url.txt` holds the final public URL.
 2. Check the URL opens in a private/incognito window.
 3. Ensure hashtags are present on the upload.
 4. Rebuild the zip with:
@@ -121,7 +121,7 @@ def main() -> None:
     copy_tree(
         ROOT / "Report",
         DEST / "Report",
-        ("__pycache__",),
+        ("__pycache__", "*.pdf", "*.aux", "*.log"),
     )
     report_pdf = ROOT / "Report" / "Report.pdf"
     if report_pdf.is_file():
