@@ -10,7 +10,7 @@ IntroML-DBSCAN/
 ├── Source/          # From-scratch DBSCAN/CLARANS, experiments, tests, requirements.txt
 ├── Manim/           # Manim visualization scenes, narration script, subtitles/assets
 ├── Report/          # Typst source for the final report (compiles to Report.pdf)
-├── scripts/         # Plain-Python compatibility runner (fallback only)
+├── scripts/         # Compatibility runner (compat.py) & submission packager (package_submission.py)
 ├── pyproject.toml   # uv workspace root, ruff/pytest config, and poethepoet tasks
 └── url.txt          # Public URL to the uploaded 5–10 min visualization video
 ```
@@ -37,7 +37,7 @@ uv run --no-sync poe exp-01
 uv run --no-sync poe export-req
 ```
 
-To also install Manim (requires system libraries listed in `Manim/README.md`):
+To also install Manim (requires system libraries listed in `Manim/README.md`) and preview a scene or run the full voiceover/render pipeline (`Manim/scripts/generate_voiceover.py` and `Manim/scripts/render_all.py`, see `Manim/README.md`):
 
 ```bash
 uv run --no-sync poe sync
@@ -59,7 +59,7 @@ uv run --no-sync poe report
 
 ## Compatibility Fallback (Plain Python, No `uv`/`poe`)
 
-For grading or environments without `uv`/`poethepoet`, use [scripts/compat.py](scripts/compat.py) inside an activated Python 3.12+ virtual environment:
+For grading or environments without `uv`/`poethepoet`, use `scripts/compat.py` inside an activated Python 3.12+ virtual environment:
 
 ```bash
 python -m venv .venv
@@ -72,10 +72,10 @@ python scripts/compat.py exp 01
 
 ## Team Roles & Workflow
 
-- **M1 — Phùng Bảo Khang (24127052) (Lead / Report)**: Scaffold, `uv`/CI, Typst report integration, §1.1.1 & §1.1.3, submission packaging.
-- **M2 — Nguyễn Minh Đức (24127345) (Core Algorithms)**: From-scratch DBSCAN (brute-force + KD-tree), `kdist`, `sklearn` equivalence tests, §1.2.2.
-- **M3 — Nguyễn Phạm Tuấn Đạt (24127342) (Paper Reproduction)**: CLARANS baseline, synthetic DB1–3, SEQUOIA substitute scaling study, §1.2.1 & §1.2.3.
-- **M4 — Nguyễn Hoàng Bảo Long (24127201) (Bonus & Course Links)**: Limitation experiments, sensitivity analysis, backup dataset, course links, §1.2.4.
-- **M5 — Văn Phú Đức (24127346) (Manim Video)**: Storyboard, Manim animations, English AI voiceover, subtitles, upload, §1.1.2 core theory.
+- **M1 — Phùng Bảo Khang (24127052) (Lead / Report)**: Scaffold, `uv`/CI, Typst report integration (§1.1, §1.2.1–§1.2.2, §1.2.4, §1.2.6, §1.3, §4–§5), submission packaging.
+- **M2 — Nguyễn Minh Đức (24127345) (Core Algorithms)**: From-scratch DBSCAN (brute-force + KD-tree), `kdist`, `sklearn` equivalence tests, §2.2.
+- **M3 — Nguyễn Phạm Tuấn Đạt (24127342) (Paper Reproduction)**: CLARANS baseline, synthetic DB1–3, SEQUOIA substitute scaling study, §2.1 & §2.3.
+- **M4 — Nguyễn Hoàng Bảo Long (24127201) (Bonus & Course Links)**: Limitation experiments, sensitivity analysis, backup dataset, course links, §1.2.7 & §3.
+- **M5 — Văn Phú Đức (24127346) (Manim Video)**: Storyboard, Manim animations, English AI voiceover, subtitles, upload, §1.2.3–§1.2.5.
 
 Branching policy: work on feature branches (`feat/<topic>`), open a PR into `main`, pass CI (`ruff` + `pytest` + Typst build), and get at least 1 peer review before merging.
