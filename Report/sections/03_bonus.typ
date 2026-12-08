@@ -5,7 +5,7 @@ We evaluate the limitations identified in @sec:evaluation through controlled syn
 
 == Single Global Radius on Varying-Density Clusters
 
-Using our `DBSCANScratch` implementation on synthetic clusters of unequal density (two dense disks of 150 points each and one sparse disk of 60 points), we fixed `MinPts` at 8. With `Eps` set to 0.055, the two dense clusters stayed separate and every point in the sparse cluster was labeled as noise (`sparse_noise_ratio = 1.0`). Increasing `Eps` to 0.24 recovered the sparse cluster (`sparse_noise_ratio = 0.0`) but merged the two dense clusters into one (@fig:varying-density). This directly verifies the single-global-radius trade-off noted in Section 4.1 of @ester1996dbscan.
+Using our `DBSCANScratch` implementation on synthetic clusters of unequal density (two dense disks of 150 points each and one sparse disk of 60 points), we fixed `MinPts` at 8. With `Eps` set to 0.055, the two dense clusters stayed separate and every point in the sparse cluster was labeled as noise (`sparse_noise_ratio = 1.0`). At an intermediate threshold (`Eps = 0.13`), the sparse cluster began to break into partial fragments and noise while the two dense clusters remained separate. Increasing `Eps` to 0.24 recovered the sparse cluster (`sparse_noise_ratio = 0.0`) but merged the two dense clusters into one (@fig:varying-density). This directly verifies the single-global-radius trade-off noted in Section 4.1 of @ester1996dbscan.
 
 #figure(
   image("../figures/varying_density.png", width: 100%),
