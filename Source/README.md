@@ -19,8 +19,9 @@ If `uv` is unavailable (or when running `Source/` standalone):
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r Source/requirements.txt
+pip install -r requirements.txt   # or Source/requirements.txt
 pip install -e Source --no-deps
+pytest Source/tests
 ```
 
 Or from the repository root using the compatibility runner:

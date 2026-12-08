@@ -52,11 +52,32 @@ def write_submission_readme(dest: Path, url: str) -> None:
 
 ## Contents
 
-- `Source/` — reproduction code, tests, results, requirements
+- `Source/` — reproduction code, tests, results, `Source/requirements.txt`
 - `Manim/` — scenes, scripts, scene data, audio, subtitles, README
 - `Report.pdf` and `Report/` — compiled report and Typst source
+- `requirements.txt` — pinned `Source` dependencies for `pip install -r requirements.txt`
+- `scripts/compat.py` — plain-Python (`pip`) compatibility runner
 - `url.txt` — public video URL (one line)
 - `README.md` — repository overview
+
+## Quickstart with `pip`
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e Source --no-deps
+pytest Source/tests
+python Source/experiments/01_effectiveness.py
+```
+
+Or using the compatibility helper:
+
+```bash
+python scripts/compat.py install-source --dev
+python scripts/compat.py test
+python scripts/compat.py exp all
+```
 
 ## Before zipping
 
@@ -127,6 +148,12 @@ def main() -> None:
     if report_pdf.is_file():
         shutil.copy2(report_pdf, DEST / "Report.pdf")
     shutil.copy2(ROOT / "README.md", DEST / "README.md")
+    req_src = ROOT / "requirements.txt"
+    if not req_src.is_file():
+        req_src = ROOT / "Source" / "requirements.txt"
+    shutil.copy2(req_src, DEST / "requirements.txt")
+    (DEST / "scripts").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "scripts" / "compat.py", DEST / "scripts" / "compat.py")
     (DEST / "url.txt").write_text(dest_url + "\n", encoding="utf-8")
     write_submission_readme(DEST, dest_url)
 

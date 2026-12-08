@@ -29,7 +29,12 @@ def _run(cmd: list[str]) -> int:
 
 def cmd_install_source(args: argparse.Namespace) -> int:
     """Install Source dependencies via pip into the active Python environment."""
-    rc = _run([sys.executable, "-m", "pip", "install", "-r", "Source/requirements.txt"])
+    req_file = (
+        "Source/requirements.txt"
+        if (ROOT / "Source" / "requirements.txt").is_file()
+        else "requirements.txt"
+    )
+    rc = _run([sys.executable, "-m", "pip", "install", "-r", req_file])
     if rc != 0:
         return rc
     rc = _run([sys.executable, "-m", "pip", "install", "-e", "Source", "--no-deps"])
@@ -39,15 +44,19 @@ def cmd_install_source(args: argparse.Namespace) -> int:
 
 
 def cmd_test(_args: argparse.Namespace) -> int:
-    return _run([sys.executable, "-m", "pytest"])
+    return _run([sys.executable, "-m", "pytest", "Source/tests"])
+
+
+def _lint_targets() -> list[str]:
+    return [d for d in ("Source", "Manim", "scripts") if (ROOT / d).exists()]
 
 
 def cmd_lint(_args: argparse.Namespace) -> int:
-    return _run([sys.executable, "-m", "ruff", "check", "Source", "Manim", "scripts"])
+    return _run([sys.executable, "-m", "ruff", "check", *_lint_targets()])
 
 
 def cmd_format(_args: argparse.Namespace) -> int:
-    return _run([sys.executable, "-m", "ruff", "format", "Source", "Manim", "scripts"])
+    return _run([sys.executable, "-m", "ruff", "format", *_lint_targets()])
 
 
 def cmd_exp(args: argparse.Namespace) -> int:

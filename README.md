@@ -12,6 +12,7 @@ IntroML-DBSCAN/
 ├── Report/          # Typst source for the final report (compiles to Report.pdf)
 ├── scripts/         # Compatibility runner (compat.py) & submission packager (package_submission.py)
 ├── pyproject.toml   # uv workspace root, ruff/pytest config, and poethepoet tasks
+├── requirements.txt # Pinned Source dependencies for direct pip installs
 └── url.txt          # Public URL to the uploaded 5–10 min visualization video
 ```
 
@@ -57,13 +58,22 @@ Then compile with:
 uv run --no-sync poe report
 ```
 
-## Compatibility Fallback (Plain Python, No `uv`/`poe`)
+## Compatibility Fallback (Plain Python / `pip`, No `uv`/`poe`)
 
-For grading or environments without `uv`/`poethepoet`, use `scripts/compat.py` inside an activated Python 3.12+ virtual environment:
+For grading or environments without `uv`/`poethepoet`, you can install directly with `pip` using the root `requirements.txt` (or `Source/requirements.txt`) inside a Python 3.12+ virtual environment:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e Source --no-deps
+pytest Source/tests
+python Source/experiments/01_effectiveness.py
+```
+
+Or use `scripts/compat.py` as a single-command runner:
+
+```bash
 python scripts/compat.py install-source --dev
 python scripts/compat.py test
 python scripts/compat.py lint
